@@ -1,0 +1,12 @@
+{
+  "checkpoint": "CAR-BR2",
+  "status": "not promoted; independent native validation required",
+  "repository_baseline_commit": "07cb202898634017af301120a669f1ead1e7600c",
+  "policy_files": {
+    "controller.py": "81b913c1fcb0906e79c8d3cfeddabb26f515d210f1faba11a0319258877d48d1",
+    "odom_spine.py": "2bb0484cb866b618e303aaeca2d924939168c2e67b149d0a08c25dc619267afb",
+    "perception.py": "cf4a91ce5280036efa148cc6c2b942194b6c4f7ff1a2b2cc92b4c7aedf3a4528",
+    "perspective_net.onnx": "d765764beda325f0a2f528d45b4322f1e483069e46e1a719fee4520d0765f697"
+  },
+  "scope": "assignment3 only; no push"
+}

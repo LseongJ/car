@@ -1,0 +1,129 @@
+{
+  "features": [
+    "abs_q",
+    "abs_q_over_width",
+    "poly_nn_disagreement",
+    "poly_current_disagreement",
+    "curvature",
+    "speed_mps",
+    "estimated_width"
+  ],
+  "quantile": 0.9,
+  "baseline_margin": 0.26,
+  "folds": [
+    {
+      "seed": 4000,
+      "gain": 0.9500000000000001,
+      "samples": 516,
+      "baseline_loss": 0.06504826000790769,
+      "candidate_loss": 0.04191306051222439,
+      "baseline_coverage": 0.7906976744186052,
+      "candidate_coverage": 0.9205426356589155,
+      "mean_margin": 0.414205645882627
+    },
+    {
+      "seed": 4002,
+      "gain": 1.0,
+      "samples": 808,
+      "baseline_loss": 0.028617224068853225,
+      "candidate_loss": 0.03508541493517949,
+      "baseline_coverage": 0.8613861386138618,
+      "candidate_coverage": 0.9801980198019807,
+      "mean_margin": 0.46120492097988663
+    },
+    {
+      "seed": 4003,
+      "gain": 0.9500000000000001,
+      "samples": 848,
+      "baseline_loss": 0.08332859164268325,
+      "candidate_loss": 0.046565486894494426,
+      "baseline_coverage": 0.6202830188679245,
+      "candidate_coverage": 0.8867924528301886,
+      "mean_margin": 0.5130947374013721
+    },
+    {
+      "seed": 4004,
+      "gain": 0.9500000000000001,
+      "samples": 647,
+      "baseline_loss": 0.07896031061243987,
+      "candidate_loss": 0.045378172932991616,
+      "baseline_coverage": 0.6676970633693969,
+      "candidate_coverage": 0.8052550231839258,
+      "mean_margin": 0.38121785066949837
+    },
+    {
+      "seed": 4005,
+      "gain": 0.9500000000000001,
+      "samples": 823,
+      "baseline_loss": 0.09200329737464687,
+      "candidate_loss": 0.04094330910328899,
+      "baseline_coverage": 0.5759416767922236,
+      "candidate_coverage": 0.832320777642771,
+      "mean_margin": 0.43643403786540946
+    },
+    {
+      "seed": 4006,
+      "gain": 1.0,
+      "samples": 903,
+      "baseline_loss": 0.06999990294498398,
+      "candidate_loss": 0.055063446408743735,
+      "baseline_coverage": 0.7541528239202655,
+      "candidate_coverage": 0.8062015503875964,
+      "mean_margin": 0.3511419504197392
+    },
+    {
+      "seed": 4011,
+      "gain": 0.9500000000000001,
+      "samples": 873,
+      "baseline_loss": 0.03292517699898686,
+      "candidate_loss": 0.03562087130135847,
+      "baseline_coverage": 0.8430698739977097,
+      "candidate_coverage": 0.9725085910652931,
+      "mean_margin": 0.4513143563736349
+    },
+    {
+      "seed": 4024,
+      "gain": 0.9500000000000001,
+      "samples": 677,
+      "baseline_loss": 0.025715698095363494,
+      "candidate_loss": 0.029971903428358686,
+      "baseline_coverage": 0.8966026587887737,
+      "candidate_coverage": 0.9748892171344161,
+      "mean_margin": 0.40165022683285195
+    }
+  ],
+  "nonworse_maps": 5,
+  "baseline_mean_loss": 0.05957480771823315,
+  "candidate_mean_loss": 0.04131770818957997,
+  "supported_for_closed_loop": false,
+  "tree": {
+    "feature": 4,
+    "threshold": 0.032887973392850704,
+    "left": {
+      "feature": 4,
+      "threshold": 0.0026888974522437897,
+      "left": {
+        "value": 0.26
+      },
+      "right": {
+        "value": 0.3705543562870701
+      }
+    },
+    "right": {
+      "feature": 4,
+      "threshold": 0.06552316608368873,
+      "left": {
+        "value": 0.4700031054179492
+      },
+      "right": {
+        "value": 0.7127187822407395
+      }
+    }
+  },
+  "gain": 0.9500000000000001,
+  "limitations": [
+    "Current-pose empirical quantile, not a Gaussian confidence interval or safety probability",
+    "Development maps only; future-control model error and perception domain shift remain",
+    "No GT or seed/weather id is a feature"
+  ]
+}

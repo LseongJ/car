@@ -1,0 +1,14 @@
+{
+  "name": "CAR-MPC-E",
+  "basis": "CAR-GRID4",
+  "frenet_progress_corrected": false,
+  "execute_scored_action": true,
+  "no_new_physical_tuning_constants": true,
+  "production_enabled": false,
+  "risks": [
+    "New speed/steering predictions change encounter timing",
+    "Raw scored steering may oscillate",
+    "Frenet numerical clamping still approximates sharp curves",
+    "Residual perception error remains"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "checkpoint": "CAR-SAFE1",
+  "origin_candidate": "CAR-BR2",
+  "status": "Frozen comparison checkpoint; historical12-run pass, later8-map generalization gate failed",
+  "bundle_id": "0388846ae364bed448b5e1c2d81dc8cd7d8191d587c87bddae8b5b1ada3e2966",
+  "hashes": {
+    "controller.py": "81b913c1fcb0906e79c8d3cfeddabb26f515d210f1faba11a0319258877d48d1",
+    "odom_spine.py": "2bb0484cb866b618e303aaeca2d924939168c2e67b149d0a08c25dc619267afb",
+    "perception.py": "cf4a91ce5280036efa148cc6c2b942194b6c4f7ff1a2b2cc92b4c7aedf3a4528",
+    "perspective_net.onnx": "d765764beda325f0a2f528d45b4322f1e483069e46e1a719fee4520d0765f697"
+  },
+  "full_native_passes": 12,
+  "production_passes": 10,
+  "unique_seeds": [
+    101,
+    527,
+    1001,
+    1003,
+    1004,
+    1009,
+    1036,
+    1067
+  ],
+  "protected_files_unchanged": true,
+  "zip_sha256": "4d3f2122ff259fd7a17d3124b61505a98a7c05cfc66d39c1cfba31865adcf8f0",
+  "zip_bytes": 1303123,
+  "remote_mutations": false,
+  "limitations": "Finite maps and repetitions; not a guarantee for all future random maps.",
+  "current_status": "Historical12-run gate passed; later8-map generalization gate failed due3collisions; retained comparison checkpoint, not universally qualified",
+  "generalization_evidence": "C:\\Users\\dltjd\\Desktop\\assignment3\\output\\local_improvement_01\\generalization_01\\summary.json"
+}

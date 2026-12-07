@@ -1,0 +1,239 @@
+{
+  "quantile": 0.95,
+  "samples": 1876,
+  "unique_maps": 8,
+  "features": [
+    "predicted motorcycle class or width",
+    "seconds since last observation"
+  ],
+  "models": {
+    "vehicle": {
+      "intercept": 1.05,
+      "sqrt_seconds_gain": 0.0
+    },
+    "moto": {
+      "intercept": 0.45,
+      "sqrt_seconds_gain": 0.65
+    }
+  },
+  "folds": [
+    {
+      "seed": 4000,
+      "moto": false,
+      "model": {
+        "intercept": 0.9500000000000001,
+        "sqrt_seconds_gain": 0.0
+      },
+      "loss": 0.3149565527868257,
+      "baseline_loss": 0.5161894958659492,
+      "coverage": 0.7528089887640449,
+      "mean_radius": 0.95,
+      "samples": 89
+    },
+    {
+      "seed": 4002,
+      "moto": false,
+      "model": {
+        "intercept": 1.1,
+        "sqrt_seconds_gain": 0.0
+      },
+      "loss": 0.04653045127122595,
+      "baseline_loss": 0.018993374570055788,
+      "coverage": 1.0,
+      "mean_radius": 1.0999999999999999,
+      "samples": 129
+    },
+    {
+      "seed": 4003,
+      "moto": false,
+      "model": {
+        "intercept": 1.0,
+        "sqrt_seconds_gain": 0.0
+      },
+      "loss": 0.06384000180446903,
+      "baseline_loss": 0.2994871102717982,
+      "coverage": 0.8333333333333334,
+      "mean_radius": 1.0,
+      "samples": 144
+    },
+    {
+      "seed": 4004,
+      "moto": false,
+      "model": {
+        "intercept": 1.1,
+        "sqrt_seconds_gain": 0.0
+      },
+      "loss": 0.027387445865128843,
+      "baseline_loss": 0.23526333497990085,
+      "coverage": 1.0,
+      "mean_radius": 1.0999999999999996,
+      "samples": 116
+    },
+    {
+      "seed": 4005,
+      "moto": false,
+      "model": {
+        "intercept": 1.05,
+        "sqrt_seconds_gain": 0.0
+      },
+      "loss": 0.03193436602059939,
+      "baseline_loss": 0.23310427241955764,
+      "coverage": 0.9791666666666666,
+      "mean_radius": 1.0500000000000003,
+      "samples": 96
+    },
+    {
+      "seed": 4006,
+      "moto": false,
+      "model": {
+        "intercept": 1.1,
+        "sqrt_seconds_gain": 0.0
+      },
+      "loss": 0.043506986540740145,
+      "baseline_loss": 0.050583576079977335,
+      "coverage": 1.0,
+      "mean_radius": 1.0999999999999996,
+      "samples": 164
+    },
+    {
+      "seed": 4011,
+      "moto": false,
+      "model": {
+        "intercept": 1.1,
+        "sqrt_seconds_gain": 0.0
+      },
+      "loss": 0.04214945936043986,
+      "baseline_loss": 0.03569166389129228,
+      "coverage": 1.0,
+      "mean_radius": 1.0999999999999996,
+      "samples": 75
+    },
+    {
+      "seed": 4024,
+      "moto": false,
+      "model": {
+        "intercept": 1.1,
+        "sqrt_seconds_gain": 0.0
+      },
+      "loss": 0.04701178639974246,
+      "baseline_loss": 0.009011786399742427,
+      "coverage": 1.0,
+      "mean_radius": 1.0999999999999999,
+      "samples": 72
+    },
+    {
+      "seed": 4000,
+      "moto": true,
+      "model": {
+        "intercept": 0.55,
+        "sqrt_seconds_gain": 0.6000000000000001
+      },
+      "loss": 0.043671909567936595,
+      "baseline_loss": 0.06382117521330778,
+      "coverage": 0.9891304347826086,
+      "mean_radius": 1.0846928670485458,
+      "samples": 92
+    },
+    {
+      "seed": 4002,
+      "moto": true,
+      "model": {
+        "intercept": 0.55,
+        "sqrt_seconds_gain": 0.6000000000000001
+      },
+      "loss": 0.05078641795489912,
+      "baseline_loss": 0.016365835216511016,
+      "coverage": 1.0,
+      "mean_radius": 1.125072866808259,
+      "samples": 54
+    },
+    {
+      "seed": 4003,
+      "moto": true,
+      "model": {
+        "intercept": 0.8,
+        "sqrt_seconds_gain": 0.25
+      },
+      "loss": 0.2247842438802522,
+      "baseline_loss": 0.5680518455950688,
+      "coverage": 0.7543859649122807,
+      "mean_radius": 1.2630100986703234,
+      "samples": 171
+    },
+    {
+      "seed": 4004,
+      "moto": true,
+      "model": {
+        "intercept": 0.45,
+        "sqrt_seconds_gain": 0.65
+      },
+      "loss": 0.0462768606462792,
+      "baseline_loss": 0.32401299723972643,
+      "coverage": 0.9736842105263158,
+      "mean_radius": 1.3961867558606014,
+      "samples": 114
+    },
+    {
+      "seed": 4005,
+      "moto": true,
+      "model": {
+        "intercept": 0.35000000000000003,
+        "sqrt_seconds_gain": 0.7000000000000001
+      },
+      "loss": 0.06027355368205508,
+      "baseline_loss": 0.3524763035700149,
+      "coverage": 0.9159663865546218,
+      "mean_radius": 1.7192492807923645,
+      "samples": 119
+    },
+    {
+      "seed": 4006,
+      "moto": true,
+      "model": {
+        "intercept": 0.35000000000000003,
+        "sqrt_seconds_gain": 0.7000000000000001
+      },
+      "loss": 0.0539222217994679,
+      "baseline_loss": 0.439414571882133,
+      "coverage": 0.9056603773584906,
+      "mean_radius": 1.272548482385731,
+      "samples": 106
+    },
+    {
+      "seed": 4011,
+      "moto": true,
+      "model": {
+        "intercept": 0.5,
+        "sqrt_seconds_gain": 0.65
+      },
+      "loss": 0.0741759488587799,
+      "baseline_loss": 0.02770642466076188,
+      "coverage": 1.0,
+      "mean_radius": 1.6824056013722062,
+      "samples": 155
+    },
+    {
+      "seed": 4024,
+      "moto": true,
+      "model": {
+        "intercept": 0.5,
+        "sqrt_seconds_gain": 0.65
+      },
+      "loss": 0.06295461993104519,
+      "baseline_loss": 0.13273745892795866,
+      "coverage": 1.0,
+      "mean_radius": 1.6783903756626772,
+      "samples": 180
+    }
+  ],
+  "nonworse_class_map_folds": 11,
+  "total_class_map_folds": 16,
+  "baseline_mean_loss": 0.20768195167398476,
+  "candidate_mean_loss": 0.07713517664811792,
+  "supported_for_exploratory_closed_loop": false,
+  "limitations": [
+    "Empirical current-position residual quantile, not guaranteed safety probability.",
+    "Conditional on older policy trajectories; closed-loop validation required.",
+    "No seed/weather/GT at runtime."
+  ]
+}

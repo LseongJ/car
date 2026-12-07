@@ -1,0 +1,17 @@
+{
+  "name": "CAR-GRID4",
+  "basis": "CAR-GRID3 constrained selector",
+  "change": "Map-separated ego lateral fusion calibration; original low-coverage fallback retained",
+  "gain": 0.95,
+  "calibration": "ego_fusion_calibration/crossvalidation.json",
+  "cv_maps": 8,
+  "cv_frames": 6095,
+  "cv_nonworse": 8,
+  "gt_policy_inputs": false,
+  "production_enabled": false,
+  "risks": [
+    "Ego estimate and road-spine obstacle estimate may be inconsistent",
+    "Different trajectories change encounter timing",
+    "Residual ego error and heading error remain"
+  ]
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "seed": 4004,
+    "variant": "github_original",
+    "started_at": "2026-12-07T19:01:29.966548+09:00",
+    "mode": "original_env_local_50Hz_sequential",
+    "returncode": 0,
+    "native_result_path": "C:\\Users\\dltjd\\Desktop\\assignment3\\output\\20261207-190130-373252\\result.json",
+    "local_debug": true,
+    "weather": "clear",
+    "road_width": 9.75,
+    "max_steps": 10000,
+    "metrics": {
+      "progress": 100.0,
+      "center": 33.057466753699416,
+      "elapsed": 139.08,
+      "lap_time": 139.08,
+      "lap_finished": true,
+      "completed_laps": 1,
+      "target_laps": 1,
+      "lap_times": [
+        139.08
+      ],
+      "lane_reward": 100.0,
+      "collision_count": 0,
+      "traffic_violations": 0,
+      "lane_departure": false,
+      "off_road_seconds": 0.0,
+      "stopped_seconds": 0.0,
+      "lane_departure_timeout": false,
+      "termination_reason": "finished"
+    }
+  },
+  {
+    "seed": 4004,
+    "variant": "grid_pose_margin",
+    "started_at": "2026-12-07T19:03:50.521920+09:00",
+    "mode": "original_env_local_50Hz_sequential",
+    "returncode": 0,
+    "native_result_path": "C:\\Users\\dltjd\\Desktop\\assignment3\\output\\20261207-190350-952645\\result.json",
+    "local_debug": true,
+    "weather": "clear",
+    "road_width": 9.75,
+    "max_steps": 10000,
+    "metrics": {
+      "progress": 100.0,
+      "center": 31.41288399891034,
+      "elapsed": 128.54,
+      "lap_time": 128.54,
+      "lap_finished": true,
+      "completed_laps": 1,
+      "target_laps": 1,
+      "lap_times": [
+        128.54
+      ],
+      "lane_reward": 98.6834094327804,
+      "collision_count": 0,
+      "traffic_violations": 0,
+      "lane_departure": false,
+      "off_road_seconds": 0.0,
+      "stopped_seconds": 0.0,
+      "lane_departure_timeout": false,
+      "termination_reason": "finished"
+    }
+  },
+  {
+    "seed": 4004,
+    "variant": "grid_align_q",
+    "started_at": "2026-12-07T19:06:00.541805+09:00",
+    "mode": "original_env_local_50Hz_sequential",
+    "returncode": 0,
+    "native_result_path": "C:\\Users\\dltjd\\Desktop\\assignment3\\output\\20261207-190600-963651\\result.json",
+    "local_debug": true,
+    "weather": "clear",
+    "road_width": 9.75,
+    "max_steps": 10000,
+    "metrics": {
+      "progress": 100.0,
+      "center": 34.068417282138114,
+      "elapsed": 114.82000000000001,
+      "lap_time": 114.82000000000001,
+      "lap_finished": true,
+      "completed_laps": 1,
+      "target_laps": 1,
+      "lap_times": [
+        114.82000000000001
+      ],
+      "lane_reward": 100.0,
+      "collision_count": 0,
+      "traffic_violations": 0,
+      "lane_departure": false,
+      "off_road_seconds": 0.0,
+      "stopped_seconds": 0.0,
+      "lane_departure_timeout": false,
+      "termination_reason": "finished"
+    }
+  }
+]

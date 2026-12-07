@@ -1,0 +1,12 @@
+{
+  "name": "CAR-EDGE2",
+  "basis": "pose_edge",
+  "change": "Reuse existing planner pose-error/curvature margin in observed-road target constraint",
+  "production_enabled": false,
+  "no_gt_policy_inputs": true,
+  "risks": [
+    "More conservative target can approach another lane vehicle",
+    "Observed boundary can be wrong",
+    "Does not guarantee rear-wheel containment"
+  ]
+}

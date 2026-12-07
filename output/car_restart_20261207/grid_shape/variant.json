@@ -1,0 +1,7 @@
+{
+  "name": "CAR-GRID1-S",
+  "basis": "CAR-GRID1",
+  "change": "Preserve historical body dimensions when same-class footprint is clipped",
+  "hypothesis": "527 current trailer length shrinks12m->7m; position may remain wrong",
+  "production_enabled": false
+}

@@ -1,0 +1,11 @@
+{
+  "actual_source_helper_tested": true,
+  "independent_circle_checks": 162,
+  "max_rate_error": 2.418456901409627e-07,
+  "numerical_guard": [
+    0.72,
+    1.38
+  ],
+  "guarded_region_is_approximate": true,
+  "passed": true
+}

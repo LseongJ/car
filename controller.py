@@ -457,8 +457,10 @@ class RolloutMPCDriver:
 
         # 1. Road boundary & wheel-reach cost
         wheel_reach = 1.10 * np.cos(th_arr) + 1.50 * np.abs(np.sin(th_arr)) + 0.26 + 1.25 * min(eff_curv, 0.09)
-        edge_viol = np.maximum(0.0, np.abs(q_arr) + wheel_reach - hw)
-        near_edge = np.maximum(0.0, np.abs(q_arr) + wheel_reach - (hw - 0.20))
+        physical_hw = getattr(perc, "physical_half_width_est", None)
+        road_hw = hw if physical_hw is None else float(physical_hw)
+        edge_viol = np.maximum(0.0, np.abs(q_arr) + wheel_reach - road_hw)
+        near_edge = np.maximum(0.0, np.abs(q_arr) + wheel_reach - (road_hw - 0.20))
         rec_w = np.linspace(0.4, 2.2, self.N)[None, :]
         cost_road = np.sum(rec_w * (2600.0 * edge_viol * edge_viol + 240.0 * edge_viol + 22.0 * near_edge * near_edge), axis=1)
 

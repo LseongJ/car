@@ -2,6 +2,7 @@
 from collections import deque
 import math
 import numpy as np
+from perception import IMG_W, IMG_H, CROP_TOP, FX, FY, CAM_HEIGHT_M, CAM_PITCH_DOWN_RAD
 
 CAM_FWD_M = 1.20
 EFF_WHEELBASE_M = 3.77
@@ -13,6 +14,29 @@ ROAD_Y_K = np.array([2.0, 4.0, 6.0, 9.0, 12.0, 16.0, 20.0, 25.0], dtype=np.float
 
 def _clip(v: float, lo: float, hi: float) -> float:
     return lo if v < lo else (hi if v > hi else v)
+
+
+def _shape_frame_clipped(det, previous_width: float, previous_length: float) -> bool:
+    """Check projected footprint clipping; this does not prove absence of occlusion."""
+    sb, cb = float(getattr(det, "sin_beta", 0.0)), float(getattr(det, "cos_beta", 1.0))
+    norm = math.hypot(sb, cb)
+    width, length = max(previous_width, float(det.width)), max(previous_length, float(det.length))
+    if not all(math.isfinite(v) for v in (sb, cb, norm, width, length, float(det.x_near), float(det.y_center))) or norm < 1e-6:
+        return True
+    sb, cb = sb / norm, cb / norm
+    cp, sp = math.cos(CAM_PITCH_DOWN_RAD), math.sin(CAM_PITCH_DOWN_RAD)
+    for u in (-width * 0.5, width * 0.5):
+        for v in (-length * 0.5, length * 0.5):
+            x = float(det.x_near) + u * cb + v * sb
+            y = float(det.y_center) - u * sb + v * cb
+            depth = y * cp + CAM_HEIGHT_M * sp
+            if depth <= 0.0:
+                return True
+            px = IMG_W * 0.5 + FX * x / depth
+            py = IMG_H * 0.5 - FY * (y * sp - CAM_HEIGHT_M * cp) / depth
+            if not (0.0 <= px < IMG_W and CROP_TOP <= py < IMG_H):
+                return True
+    return False
 
 
 class LocalRoadSpine:
@@ -282,8 +306,10 @@ class SpineTrack:
         if not partial:
             oh = np.zeros(3, dtype=np.float64); oh[det_c] = 1.0
             self.cls_probs = 0.75 * self.cls_probs + 0.25 * oh
-            aw = 0.35 if float(det.width) >= self.width else 0.06
-            al = 0.35 if float(det.length) >= self.length else 0.06
+            clipped_shape = _shape_frame_clipped(det, self.width, self.length)
+            down_gain = 0.0 if clipped_shape else 0.06
+            aw = 0.35 if float(det.width) >= self.width else down_gain
+            al = 0.35 if float(det.length) >= self.length else down_gain
             self.width = (1.0 - aw) * self.width + aw * float(det.width)
             self.length = (1.0 - al) * self.length + al * float(det.length)
 

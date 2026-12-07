@@ -1,0 +1,11 @@
+{
+  "name": "CAR-GRID4-S",
+  "change": "Origin-preserving calibrated lateral scale",
+  "scale": 1.0293717562135436,
+  "offline_qualification": false,
+  "reason_for_exploration": "All8fold p95 errors decreased;6fold mean nonworse; mean3.7percent improvement misses pre-screen5percent, not a driving failure",
+  "status": "Exploratory closed-loop test only; offline screen did not qualify",
+  "production_enabled": false,
+  "no_gt_policy_inputs": true,
+  "adoption_gate_unchanged": "Every required run must finish by200s with0collision0red100lane"
+}

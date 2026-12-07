@@ -1,0 +1,18 @@
+{
+  "name": "CAR-POSE1-F",
+  "basis": "grid_frenet",
+  "heading_calibration": "pose_input_replay/heading_crossvalidation.json",
+  "nn_heading_gain": 1.0,
+  "camera_curvature_gain": 0.6000000000000001,
+  "q_fusion_calibration": 0.95,
+  "frenet_corrected": true,
+  "pose_uncertainty_margin": false,
+  "original_actual_steering_retained": true,
+  "production_enabled": false,
+  "no_gt_policy_inputs": true,
+  "risks": [
+    "Calibrated ego frame and obstacle road chart may disagree",
+    "Perception tail error still exists",
+    "Conservative margins may cause200sDNF"
+  ]
+}

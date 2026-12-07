@@ -1,0 +1,11 @@
+{
+  "variant": "tracking_only",
+  "composition": {
+    "controller.py": "github_original",
+    "perception.py": "github_original",
+    "odom_spine.py": "local_before"
+  },
+  "production_enabled": false,
+  "team_code_used": false,
+  "status": "Unpromoted:1003 improved,4006road loss remains"
+}

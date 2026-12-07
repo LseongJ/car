@@ -1,0 +1,154 @@
+{
+  "samples": 6466,
+  "maps": 8,
+  "nn_gain": 1.0,
+  "camera_curvature_gain": 0.6000000000000001,
+  "folds": [
+    {
+      "seed": 4000,
+      "samples": 589,
+      "nn_gain": 1.0,
+      "camera_curvature_gain": 0.6000000000000001,
+      "baseline": {
+        "mae_deg": 5.230701329431293,
+        "p95_deg": 16.129406916642733,
+        "max_deg": 26.391336291122176
+      },
+      "candidate": {
+        "mae_deg": 3.3088102000529775,
+        "p95_deg": 11.731960144556506,
+        "max_deg": 19.7079203200773
+      }
+    },
+    {
+      "seed": 4002,
+      "samples": 830,
+      "nn_gain": 1.0,
+      "camera_curvature_gain": 0.5,
+      "baseline": {
+        "mae_deg": 6.634350405429015,
+        "p95_deg": 20.643136122121582,
+        "max_deg": 32.41607009396036
+      },
+      "candidate": {
+        "mae_deg": 3.3127335828824163,
+        "p95_deg": 8.418800395121602,
+        "max_deg": 13.798056803165963
+      }
+    },
+    {
+      "seed": 4003,
+      "samples": 879,
+      "nn_gain": 1.0,
+      "camera_curvature_gain": 0.5,
+      "baseline": {
+        "mae_deg": 7.802968660957863,
+        "p95_deg": 23.542496180582344,
+        "max_deg": 31.304488641574924
+      },
+      "candidate": {
+        "mae_deg": 4.216777445598606,
+        "p95_deg": 11.329081670766211,
+        "max_deg": 18.491587902628527
+      }
+    },
+    {
+      "seed": 4004,
+      "samples": 717,
+      "nn_gain": 1.0,
+      "camera_curvature_gain": 0.6000000000000001,
+      "baseline": {
+        "mae_deg": 5.561912383557898,
+        "p95_deg": 21.98294165282173,
+        "max_deg": 29.8137891948035
+      },
+      "candidate": {
+        "mae_deg": 3.404288387492128,
+        "p95_deg": 10.677939526502898,
+        "max_deg": 16.899152752733986
+      }
+    },
+    {
+      "seed": 4005,
+      "samples": 850,
+      "nn_gain": 1.0,
+      "camera_curvature_gain": 0.6000000000000001,
+      "baseline": {
+        "mae_deg": 5.771775561067652,
+        "p95_deg": 18.596519436156186,
+        "max_deg": 30.521311786701297
+      },
+      "candidate": {
+        "mae_deg": 3.691912725100151,
+        "p95_deg": 10.327696101581965,
+        "max_deg": 27.05967509937275
+      }
+    },
+    {
+      "seed": 4006,
+      "samples": 931,
+      "nn_gain": 1.0,
+      "camera_curvature_gain": 0.6000000000000001,
+      "baseline": {
+        "mae_deg": 6.104750616807869,
+        "p95_deg": 17.391445117117073,
+        "max_deg": 29.912960094622566
+      },
+      "candidate": {
+        "mae_deg": 3.9397568076193044,
+        "p95_deg": 12.025818984820978,
+        "max_deg": 20.299839436922575
+      }
+    },
+    {
+      "seed": 4011,
+      "samples": 944,
+      "nn_gain": 1.0,
+      "camera_curvature_gain": 0.5,
+      "baseline": {
+        "mae_deg": 5.989913154098415,
+        "p95_deg": 19.778758408408336,
+        "max_deg": 27.941885600295134
+      },
+      "candidate": {
+        "mae_deg": 3.0186616712080934,
+        "p95_deg": 8.90891935243223,
+        "max_deg": 17.810813556245066
+      }
+    },
+    {
+      "seed": 4024,
+      "samples": 726,
+      "nn_gain": 1.0,
+      "camera_curvature_gain": 0.5,
+      "baseline": {
+        "mae_deg": 4.376561113985685,
+        "p95_deg": 13.147593363356847,
+        "max_deg": 20.460114413254246
+      },
+      "candidate": {
+        "mae_deg": 2.6171292298388584,
+        "p95_deg": 8.228714739660301,
+        "max_deg": 11.414459129378324
+      }
+    }
+  ],
+  "nonworse_maps": 8,
+  "baseline_mean_mae_deg": 5.934116653166962,
+  "candidate_mean_mae_deg": 3.4387587562240665,
+  "baseline_mean_p95_deg": 18.901537149650853,
+  "candidate_mean_p95_deg": 10.206116364430336,
+  "supported_for_closed_loop": true,
+  "runtime_features": [
+    "existing heading estimate",
+    "camera NN heading",
+    "signed perceived curvature",
+    "NN lateral pose",
+    "road coverage"
+  ],
+  "low_coverage_fallback_unchanged": true,
+  "limitations": [
+    "Calibrated local-frame heading; no guarantee on unseen geometry",
+    "Original steering and predicted control still need whole-loop verification"
+  ]
+}

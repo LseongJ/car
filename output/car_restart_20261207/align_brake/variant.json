@@ -1,0 +1,14 @@
+{
+  "name": "CAR-BRAKE1",
+  "basis": "align_stop",
+  "zero_velocity_retry": true,
+  "respects_existing_yield_cooldown": true,
+  "least_contact_priority": false,
+  "blind_error_envelope": false,
+  "production_enabled": false,
+  "no_gt_policy_inputs": true,
+  "risks": [
+    "Braking can still increase lap time or alter encounters",
+    "Contact-first recovery may choose road violations, hence separately tested"
+  ]
+}

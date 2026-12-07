@@ -1,0 +1,1 @@
+Current ZIP contains CAR-SAFE1. Historical8maps12runs all passed, but subsequent8newmaps had3collision runs. Generalization safety gate FAILED. ZIP is preserved as a comparison/recovery artifact; do not describe it as passing all current tests. No upload or push performed. See output/local_improvement_01/generalization_01/summary.json.

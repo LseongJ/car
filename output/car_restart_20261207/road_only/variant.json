@@ -1,0 +1,11 @@
+{
+  "variant": "road_only",
+  "composition": {
+    "controller.py": "local_before",
+    "perception.py": "local_before",
+    "odom_spine.py": "github_original"
+  },
+  "production_enabled": false,
+  "team_code_used": false,
+  "status": "Not adopted:1003DNF/collision"
+}

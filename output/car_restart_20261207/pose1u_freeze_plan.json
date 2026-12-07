@@ -1,0 +1,49 @@
+{
+  "name": "CAR-POSE1-U",
+  "frozen_at": "2026-12-07T18:43:29.434148+09:00",
+  "hashes": {
+    "controller.py": "d53a7877333939471876c407907024396f07dad8b7f0e7f5ce8e07420aa3b9a5",
+    "perception.py": "cf4a91ce5280036efa148cc6c2b942194b6c4f7ff1a2b2cc92b4c7aedf3a4528",
+    "odom_spine.py": "2bb0484cb866b618e303aaeca2d924939168c2e67b149d0a08c25dc619267afb",
+    "perspective_net.onnx": "d765764beda325f0a2f528d45b4322f1e483069e46e1a719fee4520d0765f697"
+  },
+  "development_seeds": [
+    527,
+    1003,
+    4006,
+    4005,
+    4003
+  ],
+  "regression_seeds": [
+    4011,
+    4002,
+    4024,
+    4004,
+    4000
+  ],
+  "prospective_seeds": [
+    6005,
+    6004,
+    6002,
+    6010,
+    6026,
+    6057,
+    6080,
+    6000
+  ],
+  "gate": {
+    "finished": true,
+    "max_seconds": 200,
+    "collision_count": 0,
+    "traffic_violations": 0,
+    "lane_reward": 100
+  },
+  "native_required": true,
+  "production_enabled": false,
+  "remote_writes": false,
+  "notes": [
+    "Frozen before prospective driving. No source edits during evaluation.",
+    "If prospective failures inform new changes these seeds become development data; reserve a new independent cohort.",
+    "Actual native50Hz comparison required; lockstep results alone do not justify promotion."
+  ]
+}

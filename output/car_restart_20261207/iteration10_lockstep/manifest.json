@@ -1,0 +1,24 @@
+{
+  "seeds": [
+    4011,
+    4003,
+    1003,
+    4004
+  ],
+  "jobs": 4,
+  "hashes": {
+    "align_brake": {
+      "controller.py": "bb5f4c696189db04fa72288a50a443492518d0b63a1bdbfae1275529880b2f9d",
+      "perception.py": "cf4a91ce5280036efa148cc6c2b942194b6c4f7ff1a2b2cc92b4c7aedf3a4528",
+      "odom_spine.py": "2bb0484cb866b618e303aaeca2d924939168c2e67b149d0a08c25dc619267afb",
+      "perspective_net.onnx": "d765764beda325f0a2f528d45b4322f1e483069e46e1a719fee4520d0765f697"
+    },
+    "align_yield": {
+      "controller.py": "c1c5eea3b34b9d910cf740173f9655ecacedfc00f3d43da26e7b5be20fb5c0f9",
+      "perception.py": "cf4a91ce5280036efa148cc6c2b942194b6c4f7ff1a2b2cc92b4c7aedf3a4528",
+      "odom_spine.py": "2bb0484cb866b618e303aaeca2d924939168c2e67b149d0a08c25dc619267afb",
+      "perspective_net.onnx": "d765764beda325f0a2f528d45b4322f1e483069e46e1a719fee4520d0765f697"
+    }
+  },
+  "cap_seconds": 200
+}

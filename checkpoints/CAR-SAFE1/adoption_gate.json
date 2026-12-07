@@ -1,0 +1,336 @@
+{
+  "variant": "body_road_cost",
+  "bundle_id": "0388846ae364bed448b5e1c2d81dc8cd7d8191d587c87bddae8b5b1ada3e2966",
+  "adoptable": true,
+  "required_repeats": {
+    "1003": 2,
+    "527": 2,
+    "101": 2,
+    "1001": 2,
+    "1004": 1,
+    "1009": 1,
+    "1036": 1,
+    "1067": 1
+  },
+  "valid_counts": {
+    "1003": 2,
+    "527": 2,
+    "101": 2,
+    "1001": 2,
+    "1004": 1,
+    "1009": 1,
+    "1036": 1,
+    "1067": 1
+  },
+  "missing": {},
+  "failures": [],
+  "partial_safety_failures": [],
+  "invalid_runs": [],
+  "runs": [
+    {
+      "run": "20261206_084558_body_road_cost_1003",
+      "seed": 1003,
+      "passed": true,
+      "metrics": {
+        "progress": 100.0,
+        "center": 32.89510959557996,
+        "elapsed": 185.32,
+        "lap_time": 185.32,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          185.32
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      }
+    },
+    {
+      "run": "20261206_084905_body_road_cost_527",
+      "seed": 527,
+      "passed": true,
+      "metrics": {
+        "progress": 100.0,
+        "center": 33.09576301075787,
+        "elapsed": 146.88,
+        "lap_time": 146.88,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          146.88
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      }
+    },
+    {
+      "run": "20261206_085605_body_road_cost_101",
+      "seed": 101,
+      "passed": true,
+      "metrics": {
+        "progress": 100.0,
+        "center": 35.16581480997411,
+        "elapsed": 174.5,
+        "lap_time": 174.5,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          174.5
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      }
+    },
+    {
+      "run": "20261206_085901_body_road_cost_1001",
+      "seed": 1001,
+      "passed": true,
+      "metrics": {
+        "progress": 100.0,
+        "center": 32.68200599255049,
+        "elapsed": 146.44,
+        "lap_time": 146.44,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          146.44
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      }
+    },
+    {
+      "run": "20261206_090129_body_road_cost_527",
+      "seed": 527,
+      "passed": true,
+      "metrics": {
+        "progress": 100.0,
+        "center": 32.030678263884134,
+        "elapsed": 150.12,
+        "lap_time": 150.12,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          150.12
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      }
+    },
+    {
+      "run": "20261206_090400_body_road_cost_1003",
+      "seed": 1003,
+      "passed": true,
+      "metrics": {
+        "progress": 100.0,
+        "center": 32.431524044815006,
+        "elapsed": 179.56,
+        "lap_time": 179.56,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          179.56
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      }
+    },
+    {
+      "run": "20261206_090701_body_road_cost_1001",
+      "seed": 1001,
+      "passed": true,
+      "metrics": {
+        "progress": 100.0,
+        "center": 32.53805830822711,
+        "elapsed": 171.38,
+        "lap_time": 171.38,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          171.38
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      }
+    },
+    {
+      "run": "20261206_090954_body_road_cost_101",
+      "seed": 101,
+      "passed": true,
+      "metrics": {
+        "progress": 100.0,
+        "center": 32.96404415514493,
+        "elapsed": 147.02,
+        "lap_time": 147.02,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          147.02
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      }
+    },
+    {
+      "run": "20261206_091222_body_road_cost_1004",
+      "seed": 1004,
+      "passed": true,
+      "metrics": {
+        "progress": 100.0,
+        "center": 32.914645388516334,
+        "elapsed": 145.12,
+        "lap_time": 145.12,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          145.12
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      }
+    },
+    {
+      "run": "20261206_091449_body_road_cost_1009",
+      "seed": 1009,
+      "passed": true,
+      "metrics": {
+        "progress": 100.0,
+        "center": 34.48387277653936,
+        "elapsed": 170.92000000000002,
+        "lap_time": 170.92000000000002,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          170.92000000000002
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      }
+    },
+    {
+      "run": "20261206_091741_body_road_cost_1036",
+      "seed": 1036,
+      "passed": true,
+      "metrics": {
+        "progress": 100.0,
+        "center": 32.96157242750064,
+        "elapsed": 140.68,
+        "lap_time": 140.68,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          140.68
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      }
+    },
+    {
+      "run": "20261206_092003_body_road_cost_1067",
+      "seed": 1067,
+      "passed": true,
+      "metrics": {
+        "progress": 100.0,
+        "center": 34.9194342754508,
+        "elapsed": 189.6,
+        "lap_time": 189.6,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          189.6
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      }
+    }
+  ],
+  "notes": [
+    "Safety/completion required for every full native run; no rounded percentages or averaged safety.",
+    "Development: two runs on each of four environments; additional four maps require at least one each.",
+    "Finite-map validation cannot guarantee safety on every future map."
+  ]
+}

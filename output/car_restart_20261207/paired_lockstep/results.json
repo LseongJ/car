@@ -1,0 +1,480 @@
+[
+  {
+    "variant": "github_original",
+    "seed": 527,
+    "weather": "cloudy",
+    "road_width": 8.818254012162283,
+    "mode": "fresh_process_lockstep",
+    "max_sim_seconds": 200,
+    "step_ms_mean": 17.798784245917588,
+    "step_ms_p95": 21.787290000042958,
+    "metrics": {
+      "progress": 100.0,
+      "center": 31.100567964099934,
+      "elapsed": 145.74,
+      "lap_time": 145.74,
+      "lap_finished": true,
+      "completed_laps": 1,
+      "target_laps": 1,
+      "lap_times": [
+        145.74
+      ],
+      "lane_reward": 100.0,
+      "collision_count": 0,
+      "traffic_violations": 0,
+      "lane_departure": false,
+      "off_road_seconds": 0.0,
+      "stopped_seconds": 0.0,
+      "lane_departure_timeout": false,
+      "termination_reason": "finished"
+    }
+  },
+  {
+    "variant": "local_before",
+    "seed": 527,
+    "weather": "cloudy",
+    "road_width": 8.818254012162283,
+    "mode": "fresh_process_lockstep",
+    "max_sim_seconds": 200,
+    "step_ms_mean": 17.779317943026612,
+    "step_ms_p95": 21.812300000033243,
+    "metrics": {
+      "progress": 100.0,
+      "center": 32.61888108998711,
+      "elapsed": 162.18,
+      "lap_time": 162.18,
+      "lap_finished": true,
+      "completed_laps": 1,
+      "target_laps": 1,
+      "lap_times": [
+        162.18
+      ],
+      "lane_reward": 100.0,
+      "collision_count": 0,
+      "traffic_violations": 0,
+      "lane_departure": false,
+      "off_road_seconds": 0.0,
+      "stopped_seconds": 0.0,
+      "lane_departure_timeout": false,
+      "termination_reason": "finished"
+    }
+  },
+  {
+    "variant": "github_original",
+    "seed": 1003,
+    "weather": "sunset",
+    "road_width": 7.842482319543739,
+    "mode": "fresh_process_lockstep",
+    "max_sim_seconds": 200,
+    "step_ms_mean": 17.64608573144143,
+    "step_ms_p95": 21.775919999970483,
+    "metrics": {
+      "progress": 100.0,
+      "center": 31.61754578947768,
+      "elapsed": 183.20000000000002,
+      "lap_time": 183.20000000000002,
+      "lap_finished": true,
+      "completed_laps": 1,
+      "target_laps": 1,
+      "lap_times": [
+        183.20000000000002
+      ],
+      "lane_reward": 99.93858117254194,
+      "collision_count": 0,
+      "traffic_violations": 0,
+      "lane_departure": false,
+      "off_road_seconds": 0.0,
+      "stopped_seconds": 0.0,
+      "lane_departure_timeout": false,
+      "termination_reason": "finished"
+    }
+  },
+  {
+    "variant": "local_before",
+    "seed": 1003,
+    "weather": "sunset",
+    "road_width": 7.842482319543739,
+    "mode": "fresh_process_lockstep",
+    "max_sim_seconds": 200,
+    "step_ms_mean": 17.559443860000805,
+    "step_ms_p95": 21.635229999981217,
+    "metrics": {
+      "progress": 95.43912232992734,
+      "center": 30.40056680615652,
+      "elapsed": 200.0,
+      "lap_time": null,
+      "lap_finished": false,
+      "completed_laps": 0,
+      "target_laps": 1,
+      "lap_times": [],
+      "lane_reward": 95.43912232992734,
+      "collision_count": 0,
+      "traffic_violations": 0,
+      "lane_departure": false,
+      "off_road_seconds": 0.0,
+      "stopped_seconds": 0.0,
+      "lane_departure_timeout": false,
+      "termination_reason": "time_limit"
+    }
+  },
+  {
+    "variant": "github_original",
+    "seed": 4006,
+    "weather": "sunset",
+    "road_width": 7.586855070734832,
+    "mode": "fresh_process_lockstep",
+    "max_sim_seconds": 200,
+    "step_ms_mean": 17.252959829453868,
+    "step_ms_p95": 21.38971999991668,
+    "metrics": {
+      "progress": 100.0,
+      "center": 32.43265309861831,
+      "elapsed": 173.56,
+      "lap_time": 173.56,
+      "lap_finished": true,
+      "completed_laps": 1,
+      "target_laps": 1,
+      "lap_times": [
+        173.56
+      ],
+      "lane_reward": 99.55948984385311,
+      "collision_count": 0,
+      "traffic_violations": 0,
+      "lane_departure": false,
+      "off_road_seconds": 0.0,
+      "stopped_seconds": 0.0,
+      "lane_departure_timeout": false,
+      "termination_reason": "finished"
+    }
+  },
+  {
+    "variant": "github_original",
+    "seed": 4005,
+    "weather": "cloudy",
+    "road_width": 9.811788294191476,
+    "mode": "fresh_process_lockstep",
+    "max_sim_seconds": 200,
+    "step_ms_mean": 17.297622721050807,
+    "step_ms_p95": 21.191850000008117,
+    "metrics": {
+      "progress": 100.0,
+      "center": 34.35267166428426,
+      "elapsed": 146.12,
+      "lap_time": 146.12,
+      "lap_finished": true,
+      "completed_laps": 1,
+      "target_laps": 1,
+      "lap_times": [
+        146.12
+      ],
+      "lane_reward": 100.0,
+      "collision_count": 0,
+      "traffic_violations": 0,
+      "lane_departure": false,
+      "off_road_seconds": 0.0,
+      "stopped_seconds": 0.0,
+      "lane_departure_timeout": false,
+      "termination_reason": "finished"
+    }
+  },
+  {
+    "variant": "local_before",
+    "seed": 4006,
+    "weather": "sunset",
+    "road_width": 7.586855070734832,
+    "mode": "fresh_process_lockstep",
+    "max_sim_seconds": 200,
+    "step_ms_mean": 17.27109232715918,
+    "step_ms_p95": 21.336879999989833,
+    "metrics": {
+      "progress": 100.0,
+      "center": 32.73412775683799,
+      "elapsed": 173.86,
+      "lap_time": 173.86,
+      "lap_finished": true,
+      "completed_laps": 1,
+      "target_laps": 1,
+      "lap_times": [
+        173.86
+      ],
+      "lane_reward": 99.91999713170173,
+      "collision_count": 0,
+      "traffic_violations": 0,
+      "lane_departure": false,
+      "off_road_seconds": 0.0,
+      "stopped_seconds": 0.0,
+      "lane_departure_timeout": false,
+      "termination_reason": "finished"
+    }
+  },
+  {
+    "variant": "local_before",
+    "seed": 4005,
+    "weather": "cloudy",
+    "road_width": 9.811788294191476,
+    "mode": "fresh_process_lockstep",
+    "max_sim_seconds": 200,
+    "step_ms_mean": 17.39709632869675,
+    "step_ms_p95": 21.29402000000482,
+    "metrics": {
+      "progress": 100.0,
+      "center": 35.12602823373983,
+      "elapsed": 139.46,
+      "lap_time": 139.46,
+      "lap_finished": true,
+      "completed_laps": 1,
+      "target_laps": 1,
+      "lap_times": [
+        139.46
+      ],
+      "lane_reward": 100.0,
+      "collision_count": 0,
+      "traffic_violations": 0,
+      "lane_departure": false,
+      "off_road_seconds": 0.0,
+      "stopped_seconds": 0.0,
+      "lane_departure_timeout": false,
+      "termination_reason": "finished"
+    }
+  },
+  {
+    "variant": "github_original",
+    "seed": 4003,
+    "weather": "night",
+    "road_width": 9.889719556361829,
+    "mode": "fresh_process_lockstep",
+    "max_sim_seconds": 200,
+    "step_ms_mean": 17.222023903322857,
+    "step_ms_p95": 21.505270000068318,
+    "metrics": {
+      "progress": 100.0,
+      "center": 36.10885773276487,
+      "elapsed": 165.5,
+      "lap_time": 165.5,
+      "lap_finished": true,
+      "completed_laps": 1,
+      "target_laps": 1,
+      "lap_times": [
+        165.5
+      ],
+      "lane_reward": 100.0,
+      "collision_count": 0,
+      "traffic_violations": 0,
+      "lane_departure": false,
+      "off_road_seconds": 0.0,
+      "stopped_seconds": 0.0,
+      "lane_departure_timeout": false,
+      "termination_reason": "finished"
+    }
+  },
+  {
+    "variant": "github_original",
+    "seed": 4011,
+    "weather": "clear",
+    "road_width": 7.57178493823459,
+    "mode": "fresh_process_lockstep",
+    "max_sim_seconds": 200,
+    "step_ms_mean": 17.322070713933226,
+    "step_ms_p95": 21.52542500010668,
+    "metrics": {
+      "progress": 100.0,
+      "center": 33.650687309730124,
+      "elapsed": 161.92000000000002,
+      "lap_time": 161.92000000000002,
+      "lap_finished": true,
+      "completed_laps": 1,
+      "target_laps": 1,
+      "lap_times": [
+        161.92000000000002
+      ],
+      "lane_reward": 99.82089492780788,
+      "collision_count": 0,
+      "traffic_violations": 0,
+      "lane_departure": false,
+      "off_road_seconds": 0.0,
+      "stopped_seconds": 0.0,
+      "lane_departure_timeout": false,
+      "termination_reason": "finished"
+    }
+  },
+  {
+    "variant": "local_before",
+    "seed": 4003,
+    "weather": "night",
+    "road_width": 9.889719556361829,
+    "mode": "fresh_process_lockstep",
+    "max_sim_seconds": 200,
+    "step_ms_mean": 17.31565608674804,
+    "step_ms_p95": 21.504074999995737,
+    "metrics": {
+      "progress": 100.0,
+      "center": 34.855145729823704,
+      "elapsed": 166.92000000000002,
+      "lap_time": 166.92000000000002,
+      "lap_finished": true,
+      "completed_laps": 1,
+      "target_laps": 1,
+      "lap_times": [
+        166.92000000000002
+      ],
+      "lane_reward": 100.0,
+      "collision_count": 0,
+      "traffic_violations": 0,
+      "lane_departure": false,
+      "off_road_seconds": 0.0,
+      "stopped_seconds": 0.0,
+      "lane_departure_timeout": false,
+      "termination_reason": "finished"
+    }
+  },
+  {
+    "variant": "local_before",
+    "seed": 4011,
+    "weather": "clear",
+    "road_width": 7.57178493823459,
+    "mode": "fresh_process_lockstep",
+    "max_sim_seconds": 200,
+    "step_ms_mean": 17.32674092074657,
+    "step_ms_p95": 21.525635000125476,
+    "metrics": {
+      "progress": 100.0,
+      "center": 34.586774217558094,
+      "elapsed": 171.6,
+      "lap_time": 171.6,
+      "lap_finished": true,
+      "completed_laps": 1,
+      "target_laps": 1,
+      "lap_times": [
+        171.6
+      ],
+      "lane_reward": 99.93240495363139,
+      "collision_count": 0,
+      "traffic_violations": 0,
+      "lane_departure": false,
+      "off_road_seconds": 0.0,
+      "stopped_seconds": 0.0,
+      "lane_departure_timeout": false,
+      "termination_reason": "finished"
+    }
+  },
+  {
+    "variant": "github_original",
+    "seed": 4024,
+    "weather": "night",
+    "road_width": 7.267614597959245,
+    "mode": "fresh_process_lockstep",
+    "max_sim_seconds": 200,
+    "step_ms_mean": 17.56174413329689,
+    "step_ms_p95": 21.62838500005364,
+    "metrics": {
+      "progress": 100.0,
+      "center": 31.085575430868907,
+      "elapsed": 142.84,
+      "lap_time": 142.84,
+      "lap_finished": true,
+      "completed_laps": 1,
+      "target_laps": 1,
+      "lap_times": [
+        142.84
+      ],
+      "lane_reward": 100.0,
+      "collision_count": 0,
+      "traffic_violations": 0,
+      "lane_departure": false,
+      "off_road_seconds": 0.0,
+      "stopped_seconds": 0.0,
+      "lane_departure_timeout": false,
+      "termination_reason": "finished"
+    }
+  },
+  {
+    "variant": "github_original",
+    "seed": 4002,
+    "weather": "cloudy",
+    "road_width": 7.6265601389061635,
+    "mode": "fresh_process_lockstep",
+    "max_sim_seconds": 200,
+    "step_ms_mean": 17.432715301880734,
+    "step_ms_p95": 21.515749999946365,
+    "metrics": {
+      "progress": 100.0,
+      "center": 34.21342768188918,
+      "elapsed": 163.64000000000001,
+      "lap_time": 163.64000000000001,
+      "lap_finished": true,
+      "completed_laps": 1,
+      "target_laps": 1,
+      "lap_times": [
+        163.64000000000001
+      ],
+      "lane_reward": 100.0,
+      "collision_count": 0,
+      "traffic_violations": 0,
+      "lane_departure": false,
+      "off_road_seconds": 0.0,
+      "stopped_seconds": 0.0,
+      "lane_departure_timeout": false,
+      "termination_reason": "finished"
+    }
+  },
+  {
+    "variant": "local_before",
+    "seed": 4024,
+    "weather": "night",
+    "road_width": 7.267614597959245,
+    "mode": "fresh_process_lockstep",
+    "max_sim_seconds": 200,
+    "step_ms_mean": 17.323149938025853,
+    "step_ms_p95": 21.574699999973745,
+    "metrics": {
+      "progress": 100.0,
+      "center": 32.279244906743166,
+      "elapsed": 145.22,
+      "lap_time": 145.22,
+      "lap_finished": true,
+      "completed_laps": 1,
+      "target_laps": 1,
+      "lap_times": [
+        145.22
+      ],
+      "lane_reward": 100.0,
+      "collision_count": 0,
+      "traffic_violations": 0,
+      "lane_departure": false,
+      "off_road_seconds": 0.0,
+      "stopped_seconds": 0.0,
+      "lane_departure_timeout": false,
+      "termination_reason": "finished"
+    }
+  },
+  {
+    "variant": "local_before",
+    "seed": 4002,
+    "weather": "cloudy",
+    "road_width": 7.6265601389061635,
+    "mode": "fresh_process_lockstep",
+    "max_sim_seconds": 200,
+    "step_ms_mean": 17.006949040363743,
+    "step_ms_p95": 21.44750000006752,
+    "metrics": {
+      "progress": 100.0,
+      "center": 33.263555769963865,
+      "elapsed": 171.94,
+      "lap_time": 171.94,
+      "lap_finished": true,
+      "completed_laps": 1,
+      "target_laps": 1,
+      "lap_times": [
+        171.94
+      ],
+      "lane_reward": 99.95614546535616,
+      "collision_count": 0,
+      "traffic_violations": 0,
+      "lane_departure": false,
+      "off_road_seconds": 0.0,
+      "stopped_seconds": 0.0,
+      "lane_departure_timeout": false,
+      "termination_reason": "finished"
+    }
+  }
+]

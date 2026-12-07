@@ -1,0 +1,13 @@
+{
+  "name": "CAR-GRID2",
+  "basis": "CAR-GRID1 plus own-car validated geometry guards",
+  "change": "Clipped shape preservation plus previously calibrated current longitudinal-position risk floor; same grid/road width reference",
+  "hypothesis": "527 fragment shape and1003coasted SUV ahead bias require different guards",
+  "calibration": "Existing8-map car calibration; no new fit or evaluation seed/weather switches",
+  "risks": [
+    "Ghost blocking",
+    "Longer lap or200s cap",
+    "Wider avoidance can lower lane score"
+  ],
+  "production_enabled": false
+}

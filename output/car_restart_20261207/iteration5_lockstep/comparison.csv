@@ -1,0 +1,11 @@
+﻿variant,seed,finished,elapsed,progress,lane_reward,collision_count,traffic_violations,termination_reason
+grid_margin,527,True,148.82,100.0,100.0,0,0,finished
+grid_scaled,527,True,148.24,100.0,99.977257784382,0,0,finished
+grid_margin,1003,False,200.0,95.50480853620833,95.50480853620833,0,0,time_limit
+grid_scaled,1003,False,200.0,95.50266108411367,95.35224391058019,0,0,time_limit
+grid_margin,4003,True,178.58,100.0,100.0,0,0,finished
+grid_scaled,4003,True,187.62,100.0,99.49506582640012,0,0,finished
+grid_margin,4005,True,146.62,100.0,100.0,0,0,finished
+grid_scaled,4005,True,141.56,100.0,99.52861517974472,0,0,finished
+grid_margin,4006,True,175.26,100.0,100.0,0,0,finished
+grid_scaled,4006,True,188.94,100.0,100.0,0,0,finished

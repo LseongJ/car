@@ -1,0 +1,174 @@
+{
+  "checkpoint": "CAR-SAFE1",
+  "run_count": 12,
+  "unique_maps": 8,
+  "by_environment": [
+    {
+      "weather": "clear",
+      "runs": 3,
+      "unique_maps": 2,
+      "minimum_seconds": 140.68,
+      "maximum_seconds": 171.38,
+      "mean_seconds": 152.83333333333334,
+      "lane_reward_every_run": 100.0,
+      "collision_total": 0,
+      "red_violation_total": 0
+    },
+    {
+      "weather": "cloudy",
+      "runs": 3,
+      "unique_maps": 2,
+      "minimum_seconds": 146.88,
+      "maximum_seconds": 189.6,
+      "mean_seconds": 162.2,
+      "lane_reward_every_run": 100.0,
+      "collision_total": 0,
+      "red_violation_total": 0
+    },
+    {
+      "weather": "night",
+      "runs": 3,
+      "unique_maps": 2,
+      "minimum_seconds": 147.02,
+      "maximum_seconds": 174.5,
+      "mean_seconds": 164.14666666666668,
+      "lane_reward_every_run": 100.0,
+      "collision_total": 0,
+      "red_violation_total": 0
+    },
+    {
+      "weather": "sunset",
+      "runs": 3,
+      "unique_maps": 2,
+      "minimum_seconds": 145.12,
+      "maximum_seconds": 185.32,
+      "mean_seconds": 170.0,
+      "lane_reward_every_run": 100.0,
+      "collision_total": 0,
+      "red_violation_total": 0
+    }
+  ],
+  "runs": [
+    {
+      "run": "20261206_084558_body_road_cost_1003",
+      "seed": 1003,
+      "weather": "sunset",
+      "road_width_m": 7.84,
+      "lap_time_seconds": 185.32,
+      "lane_reward": 100.0,
+      "collision_count": 0,
+      "traffic_violations": 0
+    },
+    {
+      "run": "20261206_084905_body_road_cost_527",
+      "seed": 527,
+      "weather": "cloudy",
+      "road_width_m": 8.82,
+      "lap_time_seconds": 146.88,
+      "lane_reward": 100.0,
+      "collision_count": 0,
+      "traffic_violations": 0
+    },
+    {
+      "run": "20261206_085605_body_road_cost_101",
+      "seed": 101,
+      "weather": "night",
+      "road_width_m": 9.99,
+      "lap_time_seconds": 174.5,
+      "lane_reward": 100.0,
+      "collision_count": 0,
+      "traffic_violations": 0
+    },
+    {
+      "run": "20261206_085901_body_road_cost_1001",
+      "seed": 1001,
+      "weather": "clear",
+      "road_width_m": 9.43,
+      "lap_time_seconds": 146.44,
+      "lane_reward": 100.0,
+      "collision_count": 0,
+      "traffic_violations": 0
+    },
+    {
+      "run": "20261206_090129_body_road_cost_527",
+      "seed": 527,
+      "weather": "cloudy",
+      "road_width_m": 8.82,
+      "lap_time_seconds": 150.12,
+      "lane_reward": 100.0,
+      "collision_count": 0,
+      "traffic_violations": 0
+    },
+    {
+      "run": "20261206_090400_body_road_cost_1003",
+      "seed": 1003,
+      "weather": "sunset",
+      "road_width_m": 7.84,
+      "lap_time_seconds": 179.56,
+      "lane_reward": 100.0,
+      "collision_count": 0,
+      "traffic_violations": 0
+    },
+    {
+      "run": "20261206_090701_body_road_cost_1001",
+      "seed": 1001,
+      "weather": "clear",
+      "road_width_m": 9.43,
+      "lap_time_seconds": 171.38,
+      "lane_reward": 100.0,
+      "collision_count": 0,
+      "traffic_violations": 0
+    },
+    {
+      "run": "20261206_090954_body_road_cost_101",
+      "seed": 101,
+      "weather": "night",
+      "road_width_m": 9.99,
+      "lap_time_seconds": 147.02,
+      "lane_reward": 100.0,
+      "collision_count": 0,
+      "traffic_violations": 0
+    },
+    {
+      "run": "20261206_091222_body_road_cost_1004",
+      "seed": 1004,
+      "weather": "sunset",
+      "road_width_m": 9.06,
+      "lap_time_seconds": 145.12,
+      "lane_reward": 100.0,
+      "collision_count": 0,
+      "traffic_violations": 0
+    },
+    {
+      "run": "20261206_091449_body_road_cost_1009",
+      "seed": 1009,
+      "weather": "night",
+      "road_width_m": 7.42,
+      "lap_time_seconds": 170.92000000000002,
+      "lane_reward": 100.0,
+      "collision_count": 0,
+      "traffic_violations": 0
+    },
+    {
+      "run": "20261206_091741_body_road_cost_1036",
+      "seed": 1036,
+      "weather": "clear",
+      "road_width_m": 7.47,
+      "lap_time_seconds": 140.68,
+      "lane_reward": 100.0,
+      "collision_count": 0,
+      "traffic_violations": 0
+    },
+    {
+      "run": "20261206_092003_body_road_cost_1067",
+      "seed": 1067,
+      "weather": "cloudy",
+      "road_width_m": 7.88,
+      "lap_time_seconds": 189.6,
+      "lane_reward": 100.0,
+      "collision_count": 0,
+      "traffic_violations": 0
+    }
+  ],
+  "scope": "Finite 8-map/12-run native validation, including10 production-path runs; not a generalization guarantee or performance confidence interval."
+}

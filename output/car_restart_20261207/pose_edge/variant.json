@@ -1,0 +1,12 @@
+{
+  "name": "CAR-EDGE1",
+  "basis": "grid_pose_margin",
+  "change": "Clamp execution target against unoccluded observed segmentation road boundaries only",
+  "production_enabled": false,
+  "no_gt_policy_inputs": true,
+  "risks": [
+    "Segmentation edge error",
+    "Clamped path may reduce obstacle clearance",
+    "Controller target may differ from planned trajectory"
+  ]
+}

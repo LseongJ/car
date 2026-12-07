@@ -1,0 +1,114 @@
+{
+  "features": [
+    "moto",
+    "tau",
+    "curvature",
+    "x",
+    "y",
+    "width",
+    "speed"
+  ],
+  "quantile": 0.95,
+  "baseline": 0.34,
+  "tree": {
+    "feature": 3,
+    "threshold": 5.602347164240665,
+    "left": {
+      "feature": 3,
+      "threshold": 4.862139118183322,
+      "left": {
+        "value": 0.9040265364245508
+      },
+      "right": {
+        "value": 1.414801092892244
+      }
+    },
+    "right": {
+      "feature": 4,
+      "threshold": 5.924290946875697,
+      "left": {
+        "value": 2.4344984104098892
+      },
+      "right": {
+        "value": 1.5340930167684679
+      }
+    }
+  },
+  "folds": [
+    {
+      "seed": 4000,
+      "baseline_loss": 0.28625642680493874,
+      "candidate_loss": 0.15730891018356177,
+      "coverage": 0.850828729281768,
+      "mean_radius": 1.1097751956041295,
+      "samples": 181
+    },
+    {
+      "seed": 4002,
+      "baseline_loss": 0.0182180350886819,
+      "candidate_loss": 0.0544788514163548,
+      "coverage": 1.0,
+      "mean_radius": 1.2412493733357959,
+      "samples": 183
+    },
+    {
+      "seed": 4003,
+      "baseline_loss": 0.44527939516157505,
+      "candidate_loss": 0.18035490098112772,
+      "coverage": 0.7301587301587301,
+      "mean_radius": 1.033331386622243,
+      "samples": 315
+    },
+    {
+      "seed": 4004,
+      "baseline_loss": 0.27925229801303286,
+      "candidate_loss": 0.045691330263194274,
+      "coverage": 0.9695652173913043,
+      "mean_radius": 1.346900356457879,
+      "samples": 230
+    },
+    {
+      "seed": 4005,
+      "baseline_loss": 0.2991753036144627,
+      "candidate_loss": 0.05201050729699115,
+      "coverage": 0.9209302325581395,
+      "mean_radius": 1.2622134592417225,
+      "samples": 215
+    },
+    {
+      "seed": 4006,
+      "baseline_loss": 0.2032357448023064,
+      "candidate_loss": 0.05326525035042071,
+      "coverage": 0.9111111111111111,
+      "mean_radius": 0.9771504123757281,
+      "samples": 270
+    },
+    {
+      "seed": 4011,
+      "baseline_loss": 0.030310307018543654,
+      "candidate_loss": 0.052587437701180594,
+      "coverage": 1.0,
+      "mean_radius": 1.2695889179793227,
+      "samples": 230
+    },
+    {
+      "seed": 4024,
+      "baseline_loss": 0.09738726677704002,
+      "candidate_loss": 0.0472154787546744,
+      "coverage": 0.9166666666666666,
+      "mean_radius": 0.9785106349529376,
+      "samples": 252
+    }
+  ],
+  "samples": 1876,
+  "maps": 8,
+  "nonworse_maps": 6,
+  "baseline_mean_loss": 0.20738934716007268,
+  "candidate_mean_loss": 0.08036408336843817,
+  "supported_for_exploratory_closed_loop": true,
+  "limitations": [
+    "Current residual envelope, not proof of future safety.",
+    "All8maps previously examined; requires new whole-loop states and fresh prospective maps.",
+    "No seed or weather features."
+  ]
+}

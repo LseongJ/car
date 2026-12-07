@@ -1,0 +1,99 @@
+{
+  "cases": [
+    {
+      "seed": 4006,
+      "run": "20261206_213421_safe_observe_4006",
+      "samples": 932,
+      "nn_hull_mae": 0.19796664756018104,
+      "nn_camera_mae": 0.1912050270598137,
+      "poly_hull_mae": 0.3585269716616057,
+      "nn_hull_p95": 0.6868817242614128,
+      "poly_hull_p95": 1.0433111456546673
+    },
+    {
+      "seed": 4005,
+      "run": "20261206_213730_safe_observe_4005",
+      "samples": 851,
+      "nn_hull_mae": 0.2605484482600443,
+      "nn_camera_mae": 0.3005007270393295,
+      "poly_hull_mae": 0.40212595005667956,
+      "nn_hull_p95": 0.6573655419784756,
+      "poly_hull_p95": 1.263542007517004
+    },
+    {
+      "seed": 4003,
+      "run": "20261206_214022_safe_observe_4003",
+      "samples": 881,
+      "nn_hull_mae": 0.24600472088327516,
+      "nn_camera_mae": 0.3014430939260622,
+      "poly_hull_mae": 0.5250535257832631,
+      "nn_hull_p95": 0.6744859380699215,
+      "poly_hull_p95": 1.6810608918326224
+    },
+    {
+      "seed": 4011,
+      "run": "20261206_215733_safe_observe_4011",
+      "samples": 945,
+      "nn_hull_mae": 0.13648894604974315,
+      "nn_camera_mae": 0.1819600245082728,
+      "poly_hull_mae": 0.3250776683529166,
+      "nn_hull_p95": 0.40939721468097434,
+      "poly_hull_p95": 0.9683363582858957
+    },
+    {
+      "seed": 4002,
+      "run": "20261206_220044_safe_observe_4002",
+      "samples": 832,
+      "nn_hull_mae": 0.12949897066584376,
+      "nn_camera_mae": 0.18691827062799649,
+      "poly_hull_mae": 0.3217390348746176,
+      "nn_hull_p95": 0.3764482874751637,
+      "poly_hull_p95": 0.9873242470894056
+    },
+    {
+      "seed": 4024,
+      "run": "20261206_220332_safe_observe_4024",
+      "samples": 728,
+      "nn_hull_mae": 0.12006709694810665,
+      "nn_camera_mae": 0.14086715957064658,
+      "poly_hull_mae": 0.23709943977773779,
+      "nn_hull_p95": 0.33671872740028264,
+      "poly_hull_p95": 0.8259629734771207
+    },
+    {
+      "seed": 4004,
+      "run": "20261206_220559_safe_observe_4004",
+      "samples": 719,
+      "nn_hull_mae": 0.21614691950040443,
+      "nn_camera_mae": 0.2827149037285787,
+      "poly_hull_mae": 0.39209487734222687,
+      "nn_hull_p95": 0.691253765421783,
+      "poly_hull_p95": 1.3536456241979382
+    },
+    {
+      "seed": 4000,
+      "run": "20261206_220825_safe_observe_4000",
+      "samples": 589,
+      "nn_hull_mae": 0.16286643680797314,
+      "nn_camera_mae": 0.22513583789562258,
+      "poly_hull_mae": 0.31953766009748963,
+      "nn_hull_p95": 0.6395344533406558,
+      "poly_hull_p95": 1.157428368379542
+    },
+    {
+      "seed": 4006,
+      "run": "20261206_230100_uncertainty_4006",
+      "samples": 944,
+      "nn_hull_mae": 0.1901574596674019,
+      "nn_camera_mae": 0.18455881018846865,
+      "poly_hull_mae": 0.3315417158184774,
+      "nn_hull_p95": 0.6542270777391493,
+      "poly_hull_p95": 0.9797715077463315
+    }
+  ],
+  "matched_samples": 7421,
+  "max_time_gap_seconds": 0.0,
+  "physics_metrics_exact": true,
+  "policy_changed": false,
+  "limitation": "Development maps only; pose projection uses simulator centerline interpolation; not evidence of a closed-loop improvement."
+}

@@ -1,0 +1,16 @@
+CAR-SAFE1: 검증 후 현재 적용된 버전. 원본 및 이전 실험 보존, GitHub push 없음.
+검증: 8개 맵, 총12회(실제 제출 코드 입출력10회). 모두 완주 / 충돌0 / 신호위반0 / 차선점수100.
+이 파일의 기록은 해당 유한한 검증 범위이며 새 랜덤 맵의 무조건 성공을 보장하지 않습니다.
+근거: CAR-SAFE1/adoption_gate.json, confirmation_job.json, metrics_by_environment.json
+현재 제출 ZIP: assignment3/submission.zip (CAR-SAFE1/checkpoint.json의 SHA256으로 확인)
+원본 전체: assignment3/output/local_improvement_01/baseline_07cb202.zip
+원본 정책3파일: assignment3/output/local_improvement_01/baseline/
+
+다음 PowerShell 명령은 현재 정책3파일을 보존된 원본으로 복구합니다.
+Set-Location -LiteralPath 'C:\Users\dltjd\Desktop\assignment3'
+foreach ($policyFile in @('controller.py','perception.py','odom_spine.py')) { Copy-Item -LiteralPath (Join-Path 'output/local_improvement_01/baseline' $policyFile) -Destination $policyFile -Force }
+.venv/Scripts/python.exe -B tools/make_zip.py
+
+CAR-SAFE1로 돌아오려면 위 Copy-Item의 원본 폴더를 'checkpoints/CAR-SAFE1'로 바꾸면 됩니다.
+정책 복구 후 WORK_STATE의 active_policy도 실제 선택과 맞춰야 합니다.
+외부 평가/제출/업로드는 수행하지 않았습니다.

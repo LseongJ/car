@@ -1,0 +1,11 @@
+﻿variant,seed,finished,elapsed,progress,lane_reward,collision_count,traffic_violations,termination_reason
+grid_domain,527,True,146.54,100.0,99.37357980780324,0,0,finished
+grid_domain_safe,527,True,147.3,100.0,99.37493877162208,0,0,finished
+grid_domain,1003,True,186.94,100.0,99.2461868987075,0,0,finished
+grid_domain_safe,1003,True,179.54,100.0,100.0,0,0,finished
+grid_domain,4003,False,200.0,98.84378656467534,95.38034566200103,0,0,time_limit
+grid_domain_safe,4003,False,143.56,82.22636799543167,78.79704226076352,0,0,grass_timeout
+grid_domain,4005,True,147.64000000000001,100.0,99.9286814534079,0,0,finished
+grid_domain_safe,4005,True,162.9,100.0,99.35381707461062,0,0,finished
+grid_domain,4006,True,175.24,100.0,99.99176430848992,0,0,finished
+grid_domain_safe,4006,True,173.08,100.0,100.0,0,0,finished

@@ -1,0 +1,16 @@
+﻿variant,seed,finished,elapsed,progress,lane_reward,collision_count,traffic_violations,termination_reason
+grid_coherent,527,True,147.96,100.0,98.91864707616128,0,0,finished
+grid_exec,527,False,72.32000000000001,46.78930491148632,45.91823837266556,1,0,grass_timeout
+grid_frenet,527,True,144.74,100.0,99.90087403789421,0,0,finished
+grid_coherent,1003,True,191.46,100.0,99.33129975236783,0,0,finished
+grid_exec,1003,True,190.74,100.0,99.19388551142205,0,0,finished
+grid_frenet,1003,True,184.06,100.0,100.0,0,0,finished
+grid_coherent,4003,True,183.6,100.0,94.50336619571225,1,0,finished
+grid_exec,4003,False,99.82000000000001,63.47069422364935,56.47189955641838,0,0,grass_timeout
+grid_frenet,4003,True,171.04,100.0,98.2408425523385,0,0,finished
+grid_coherent,4005,False,159.96,94.66508313390528,93.51535780098119,0,0,grass_timeout
+grid_exec,4005,False,150.26,94.13285485886178,92.68026553229551,0,0,grass_timeout
+grid_frenet,4005,True,139.52,100.0,99.26646567969033,0,0,finished
+grid_coherent,4006,True,176.56,100.0,100.0,0,0,finished
+grid_exec,4006,True,176.42000000000002,100.0,100.0,0,0,finished
+grid_frenet,4006,True,189.08,100.0,100.0,0,0,finished

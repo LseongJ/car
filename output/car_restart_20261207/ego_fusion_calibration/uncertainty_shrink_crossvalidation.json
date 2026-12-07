@@ -1,0 +1,129 @@
+{
+  "gain": 0.9500000000000001,
+  "alpha": 1.0,
+  "tree": {
+    "feature": 4,
+    "threshold": 0.032887973392850704,
+    "left": {
+      "feature": 4,
+      "threshold": 0.0026888974522437897,
+      "left": {
+        "value": 0.26
+      },
+      "right": {
+        "value": 0.3705543562870701
+      }
+    },
+    "right": {
+      "feature": 4,
+      "threshold": 0.06552316608368873,
+      "left": {
+        "value": 0.4700031054179492
+      },
+      "right": {
+        "value": 0.7127187822407395
+      }
+    }
+  },
+  "baseline_margin": 0.26,
+  "folds": [
+    {
+      "seed": 4000,
+      "gain": 0.9500000000000001,
+      "alpha": 1.0,
+      "baseline_loss": 0.06504826000790769,
+      "candidate_loss": 0.04191306051222439,
+      "baseline_coverage": 0.7906976744186052,
+      "candidate_coverage": 0.9205426356589155,
+      "mean_margin": 0.414205645882627
+    },
+    {
+      "seed": 4002,
+      "gain": 1.0,
+      "alpha": 1.0,
+      "baseline_loss": 0.028617224068853225,
+      "candidate_loss": 0.03508541493517949,
+      "baseline_coverage": 0.8613861386138618,
+      "candidate_coverage": 0.9801980198019807,
+      "mean_margin": 0.46120492097988663
+    },
+    {
+      "seed": 4003,
+      "gain": 0.9500000000000001,
+      "alpha": 1.0,
+      "baseline_loss": 0.08332859164268325,
+      "candidate_loss": 0.046565486894494426,
+      "baseline_coverage": 0.6202830188679245,
+      "candidate_coverage": 0.8867924528301886,
+      "mean_margin": 0.5130947374013721
+    },
+    {
+      "seed": 4004,
+      "gain": 0.9500000000000001,
+      "alpha": 1.0,
+      "baseline_loss": 0.07896031061243987,
+      "candidate_loss": 0.045378172932991616,
+      "baseline_coverage": 0.6676970633693969,
+      "candidate_coverage": 0.8052550231839258,
+      "mean_margin": 0.38121785066949837
+    },
+    {
+      "seed": 4005,
+      "gain": 0.9500000000000001,
+      "alpha": 1.0,
+      "baseline_loss": 0.09200329737464687,
+      "candidate_loss": 0.04094330910328899,
+      "baseline_coverage": 0.5759416767922236,
+      "candidate_coverage": 0.832320777642771,
+      "mean_margin": 0.43643403786540946
+    },
+    {
+      "seed": 4006,
+      "gain": 1.0,
+      "alpha": 0.75,
+      "baseline_loss": 0.06999990294498398,
+      "candidate_loss": 0.05817670356618032,
+      "baseline_coverage": 0.7541528239202655,
+      "candidate_coverage": 0.7951273532668878,
+      "mean_margin": 0.32835646281480446
+    },
+    {
+      "seed": 4011,
+      "gain": 0.9500000000000001,
+      "alpha": 1.0,
+      "baseline_loss": 0.03292517699898686,
+      "candidate_loss": 0.03562087130135847,
+      "baseline_coverage": 0.8430698739977097,
+      "candidate_coverage": 0.9725085910652931,
+      "mean_margin": 0.4513143563736349
+    },
+    {
+      "seed": 4024,
+      "gain": 0.9500000000000001,
+      "alpha": 1.0,
+      "baseline_loss": 0.025715698095363494,
+      "candidate_loss": 0.029971903428358686,
+      "baseline_coverage": 0.8966026587887737,
+      "candidate_coverage": 0.9748892171344161,
+      "mean_margin": 0.40165022683285195
+    }
+  ],
+  "nonworse_maps": 5,
+  "baseline_mean_loss": 0.05957480771823315,
+  "candidate_mean_loss": 0.041706865334259546,
+  "supported_for_closed_loop": false,
+  "inner_selection": {
+    "0.0": 0.059374491462958534,
+    "0.1": 0.055072945739497295,
+    "0.25": 0.05001059889837312,
+    "0.5": 0.04437067612279599,
+    "0.75": 0.04179707299798953,
+    "1.0": 0.041308849329902336
+  },
+  "validation": "Outer heldout map never used to select gain, tree, or shrinkage; shrinkage selected on inner training-map folds.",
+  "helper_sha256": "59de79d5f4823b9d1e5e45bc85779f70993fb33f8cd5d605787dfa2edb59d9bf",
+  "limitations": [
+    "Empirical current lateral position margin, not safety probability",
+    "Physics/model prediction and new-domain errors remain"
+  ]
+}

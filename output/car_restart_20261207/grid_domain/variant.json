@@ -1,0 +1,12 @@
+{
+  "name": "CAR-GRID3-D",
+  "basis": "CAR-GRID1-S",
+  "change": "Decouple future target domain from current heading; keep original actual trajectory body/road costs",
+  "no_new_physical_thresholds": true,
+  "production_enabled": false,
+  "known_risks": [
+    "Wider target domain may cause aggressive steering",
+    "Model feasibility is not physical safety",
+    "Constraint switching and all-infeasible fallback require validation"
+  ]
+}

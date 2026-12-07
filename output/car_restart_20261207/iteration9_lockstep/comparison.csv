@@ -1,0 +1,9 @@
+﻿variant,seed,finished,elapsed,progress,lane_reward,collision_count,traffic_violations,termination_reason
+align_guard,1003,False,200.0,71.24750738008618,71.24750738008618,0,0,time_limit
+align_stop,1003,False,200.0,96.36410509397425,96.36410509397425,0,0,time_limit
+align_guard,4003,False,32.32,16.655713111529522,16.243242838370204,1,0,grass_timeout
+align_stop,4003,True,166.70000000000002,100.0,99.44833480983945,1,0,finished
+align_guard,4004,True,167.5,100.0,100.0,0,0,finished
+align_stop,4004,False,32.06,21.887926535902917,21.887926535902917,0,0,stop_timeout
+align_guard,4011,False,159.74,52.952206456028826,52.66900691072298,1,0,stop_timeout
+align_stop,4011,False,65.7,34.24269081225541,34.24269081225541,0,0,stop_timeout

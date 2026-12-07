@@ -1,0 +1,151 @@
+{
+  "repository": "https://github.com/LseongJ/car",
+  "baseline_commit": "07cb202898634017af301120a669f1ead1e7600c",
+  "branch": "codex/car-local-improve",
+  "remote_mutations": false,
+  "old_codex_artifacts_reused": false,
+  "scope": "C:\\Users\\dltjd\\Desktop\\assignment3",
+  "candidate": "CAR-SAFE1 / CAR-BR2",
+  "candidate_status": "SAFE1 retained comparison; expanded safety gate failed; V1 rejected after3same-input audits",
+  "policy_changed_files": [
+    "controller.py",
+    "perception.py",
+    "odom_spine.py"
+  ],
+  "frozen_files": [
+    "env/",
+    "launch.py",
+    "requirements.txt",
+    "perspective_net.onnx"
+  ],
+  "native_limit_seconds": 200,
+  "initial_plain_baseline_527": "output/20261205-192245-299133/result.json",
+  "initial_baseline_101_instrumentation": "pilot: before detailed object logging; repeat for matched comparison",
+  "rejected_assumption": "No observed packet skips in initial night run; dt changes deferred",
+  "instrumentation_hashes": {
+    "tools\\controller_probe.py": "930ad3c1a29fce604fa7ddc37b13ccc41355150a2cd1d38ffe13aeff4460186b",
+    "tools\\native_benchmark.py": "dce181f1962da6fc46d8be7533de584809fad3b8ff59fd3c692a7310b7bee90c",
+    "tools\\check_footprint.py": "0421e4e39699c5747484934e60fc77a3fabea92b34b29092bde813137e5f9b46"
+  },
+  "metric_notes": {
+    "lane_reward": "Cumulative road-scored distance divided by full lap length; not instantaneous per-frame lane accuracy",
+    "capped_200": "time_limit at elapsed>=199.99; do not average as a completed lap",
+    "receive_to_output_ms_p95": "Legacy probe label means receive-to-compute-end; excludes logging/stdout/actuation"
+  },
+  "active_task": "Personal car only; original/local comparison and first isolated trial complete",
+  "invalid_diagnostic_run": "20261205_200049_diagnostic_1003: telemetry scalar indexing failed; excluded from performance evidence; logger corrected, not rerun",
+  "adoption_gate": {
+    "collisions": 0,
+    "red_violations": 0,
+    "lane_score_finished": 100,
+    "optimize_lap_time_only_after_safety": true
+  },
+  "active_policy": "CAR-SAFE1 frozen comparison; expanded generalization previously failed",
+  "active_candidate": "CAR-U1 unpromoted",
+  "candidate_basis": "Further improvement of CAR-B1; original and all previous candidates preserved",
+  "candidate_outcomes": {
+    "CAR-F1": "rejected: sunset collision",
+    "CAR-C1": "rejected: collisions in both cause maps",
+    "CAR-P1": "rejected: collisions in both cause maps",
+    "CAR-D1": "rejected for promotion: sunset99.9115 lane and cloudy collision; protocol correction preserved",
+    "CAR-B1": "promising:527146.02s safety100;1003182.88s no collisions/red but99.9693 lane",
+    "CAR-BR1": "not promoted:1003safe-road-progress95.45 at200cap;527collision",
+    "CAR-BL1": "Rejected: worse lane score and cloudy collision",
+    "CAR-BRL1": "Not promoted: sunset200s cap; full results preserved",
+    "CAR-BR2": "Qualified: every recorded native test finished with collision0/red0/lane100",
+    "CAR-R1": "rejected_after_cause_pair",
+    "CAR-V1": "Rejected: cargo tracking improved, trailer tracking worsened; no closed-loop adoption",
+    "CAR-U1": "Unpromoted: cause group collision0 across3, but4006lane99.8799935864; stopped strict gate"
+  },
+  "current_native_session": null,
+  "scope_rules": [
+    "Only assignment3 writes",
+    "No push/remote writes",
+    "200simsec cap",
+    "No old Codex/Aster/SAC reuse",
+    "Only RGB/speed/steering/commonmetadata used by policy",
+    "Offline GT only for diagnosis/calibration"
+  ],
+  "first_strict_pass": "seed1003:185.32s,collision0,red0,lane100; requires repeated and additional-map validation",
+  "checkpoint_directory": "C:\\Users\\dltjd\\Desktop\\assignment3\\checkpoints",
+  "next_steps": [
+    "Resume only after user requests",
+    "Inspect U1 roaddeparture physical replay and actual-versus-predicted control before combining fixes",
+    "Keep6k8maps untouched until a candidate passes development and regression gates"
+  ],
+  "confirmation_status": "complete",
+  "confirmation_current_seed": null,
+  "production_passes": 10,
+  "official_environment_files_match": true,
+  "rejected_lane_preference_outcomes": {
+    "CAR-BL1": [
+      {
+        "elapsed": 184.86,
+        "progress": 100.0,
+        "lane_reward": 99.49394074099683,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lap_finished": true,
+        "seed": 1003
+      },
+      {
+        "elapsed": 182.76,
+        "progress": 100.0,
+        "lane_reward": 99.37272659171445,
+        "collision_count": 1,
+        "traffic_violations": 0,
+        "lap_finished": true,
+        "seed": 527
+      }
+    ],
+    "CAR-BRL1": [
+      {
+        "elapsed": 200.0,
+        "progress": 95.55616095164669,
+        "lane_reward": 95.55616095164669,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lap_finished": false,
+        "seed": 1003
+      },
+      {
+        "elapsed": 164.54,
+        "progress": 100.0,
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lap_finished": true,
+        "seed": 527
+      }
+    ]
+  },
+  "accepted_bundle_id": "0388846ae364bed448b5e1c2d81dc8cd7d8191d587c87bddae8b5b1ada3e2966",
+  "accepted_evidence": "C:\\Users\\dltjd\\Desktop\\assignment3\\checkpoints\\CAR-SAFE1\\adoption_gate.json",
+  "response_analysis_samples": 32190,
+  "response_candidate_limitation": "Offline response conditional on recorded future commands; includes no model of +1.4kmh/control output ramp",
+  "native_validation_passes": 12,
+  "native_validation_unique_maps": 8,
+  "last_rejected_candidate": "CAR-V1",
+  "completed_native_jobs": [
+    "confirmation_job.json",
+    "response_job.json"
+  ],
+  "generalization_plan": "output/local_improvement_01/generalization_01/plan.json",
+  "generalization_job": "output/local_improvement_01/generalization_01/job.json",
+  "generalization_status": "failed_strict_gate_5of8; diagnosis and control dataset ready",
+  "current_offline_session": null,
+  "diagnostic_repeat_status": "complete;4006collision/lane99.9733;4005and4003passed",
+  "control_observations_job": "output/local_improvement_01/generalization_01/control_observations_job.json",
+  "latest_evidence": "C:\\Users\\dltjd\\Desktop\\assignment3\\output\\car_restart_20261207\\state.json",
+  "observation_dataset_index": "C:\\Users\\dltjd\\Desktop\\assignment3\\output\\local_improvement_01\\generalization_01\\observation_dataset_index.json",
+  "raw_observation_records": 5207,
+  "track_observation_records": 6845,
+  "work_status": "paused_user_quota_threshold",
+  "resume_point": "Resume only on user request after quota allows. Read output/car_restart_20261207/state.json and next_joint_geometry_plan.json. No promotion or push.",
+  "team_repository_removed": true,
+  "team_policy_reused": false,
+  "restart_state": "C:\\Users\\dltjd\\Desktop\\assignment3\\output\\car_restart_20261207\\state.json",
+  "restart_evidence": "C:\\Users\\dltjd\\Desktop\\assignment3\\output\\car_restart_20261207\\paired_lockstep\\comparison.csv",
+  "updated_at": "2026-12-07T19:26:18.682630+09:00",
+  "personal_car_saved_diagnostics_reused": true
+}

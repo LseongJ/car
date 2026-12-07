@@ -1,0 +1,37 @@
+{
+  "seeds": [
+    527,
+    1003,
+    4006,
+    4005,
+    4003
+  ],
+  "jobs": 4,
+  "hashes": {
+    "grid_pose": {
+      "controller.py": "54a35603d8716c5b72f908ab539f27c096c29bed4b25a873062a4b82e2909549",
+      "perception.py": "cf4a91ce5280036efa148cc6c2b942194b6c4f7ff1a2b2cc92b4c7aedf3a4528",
+      "odom_spine.py": "2bb0484cb866b618e303aaeca2d924939168c2e67b149d0a08c25dc619267afb",
+      "perspective_net.onnx": "d765764beda325f0a2f528d45b4322f1e483069e46e1a719fee4520d0765f697"
+    },
+    "grid_pose_frenet": {
+      "controller.py": "f26a0f7eeb8e48b1180ce1c3752ea04805f3bdbedfcad9d904f37d8e256e4139",
+      "perception.py": "cf4a91ce5280036efa148cc6c2b942194b6c4f7ff1a2b2cc92b4c7aedf3a4528",
+      "odom_spine.py": "2bb0484cb866b618e303aaeca2d924939168c2e67b149d0a08c25dc619267afb",
+      "perspective_net.onnx": "d765764beda325f0a2f528d45b4322f1e483069e46e1a719fee4520d0765f697"
+    },
+    "grid_pose_margin": {
+      "controller.py": "d53a7877333939471876c407907024396f07dad8b7f0e7f5ce8e07420aa3b9a5",
+      "perception.py": "cf4a91ce5280036efa148cc6c2b942194b6c4f7ff1a2b2cc92b4c7aedf3a4528",
+      "odom_spine.py": "2bb0484cb866b618e303aaeca2d924939168c2e67b149d0a08c25dc619267afb",
+      "perspective_net.onnx": "d765764beda325f0a2f528d45b4322f1e483069e46e1a719fee4520d0765f697"
+    },
+    "grid_pose_full": {
+      "controller.py": "ad9159528c4e65c65aa1cb3d55cded0b059d86b73b22292e333ce624e404f136",
+      "perception.py": "cf4a91ce5280036efa148cc6c2b942194b6c4f7ff1a2b2cc92b4c7aedf3a4528",
+      "odom_spine.py": "2bb0484cb866b618e303aaeca2d924939168c2e67b149d0a08c25dc619267afb",
+      "perspective_net.onnx": "d765764beda325f0a2f528d45b4322f1e483069e46e1a719fee4520d0765f697"
+    }
+  },
+  "cap_seconds": 200
+}

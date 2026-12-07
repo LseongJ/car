@@ -1,0 +1,17 @@
+{
+  "seeds": [
+    1003,
+    4006,
+    527
+  ],
+  "jobs": 3,
+  "hashes": {
+    "consistent_road": {
+      "controller.py": "614031c8ae711530055b84f150dd9b72c6aac5a861da47a3d5c9cb2e85aa7ed0",
+      "perception.py": "cf4a91ce5280036efa148cc6c2b942194b6c4f7ff1a2b2cc92b4c7aedf3a4528",
+      "odom_spine.py": "cb737c9deff41f62751e686846e7dcb815bd0e39d9e494975b5178854731c586",
+      "perspective_net.onnx": "d765764beda325f0a2f528d45b4322f1e483069e46e1a719fee4520d0765f697"
+    }
+  },
+  "cap_seconds": 200
+}

@@ -1,0 +1,12 @@
+{
+  "name": "CAR-ALIGN1-P",
+  "basis": "grid_pose_margin",
+  "change": "position_and_heading",
+  "production_enabled": false,
+  "no_gt_policy_inputs": true,
+  "risks": [
+    "Calibrated pose error persists",
+    "Obstacle chart remains unchanged",
+    "Changing execution geometry can regress prior successful trajectories"
+  ]
+}

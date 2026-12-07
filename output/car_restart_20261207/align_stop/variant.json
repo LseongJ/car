@@ -1,0 +1,15 @@
+{
+  "name": "CAR-YIELD1",
+  "basis": "grid_align_q",
+  "zero_velocity_fallback": true,
+  "least_contact_if_infeasible": true,
+  "blind_error_envelope": false,
+  "calibration": null,
+  "production_enabled": false,
+  "no_gt_policy_inputs": true,
+  "risks": [
+    "Stopping can cause200sDNF or stop_timeout",
+    "Envelope is empirical, not guaranteed coverage",
+    "Fallback risk ranking still depends on perception accuracy"
+  ]
+}

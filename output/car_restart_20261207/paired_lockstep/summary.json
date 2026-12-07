@@ -1,0 +1,30 @@
+{
+  "github_original": {
+    "runs": 8,
+    "finishes": 8,
+    "strict_passes": 5,
+    "collisions": 0,
+    "red": 0
+  },
+  "local_before": {
+    "runs": 8,
+    "finishes": 7,
+    "strict_passes": 4,
+    "collisions": 0,
+    "red": 0
+  },
+  "matched_finished_seeds": [
+    527,
+    4002,
+    4003,
+    4005,
+    4006,
+    4011,
+    4024
+  ],
+  "matched_finished_mean_seconds": {
+    "github_original": 157.0457142857143,
+    "local_before": 161.59714285714287
+  },
+  "interpretation": "Lockstep only,8development/control maps; not a real-time safety acceptance. DNF is not a200sec completed lap. No policy promotion."
+}

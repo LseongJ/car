@@ -1,0 +1,239 @@
+{
+  "quantile": 0.9,
+  "samples": 1876,
+  "unique_maps": 8,
+  "features": [
+    "predicted motorcycle class or width",
+    "seconds since last observation"
+  ],
+  "models": {
+    "vehicle": {
+      "intercept": 0.8500000000000001,
+      "sqrt_seconds_gain": 0.0
+    },
+    "moto": {
+      "intercept": 0.4,
+      "sqrt_seconds_gain": 0.45
+    }
+  },
+  "folds": [
+    {
+      "seed": 4000,
+      "moto": false,
+      "model": {
+        "intercept": 0.75,
+        "sqrt_seconds_gain": 0.05
+      },
+      "loss": 0.3446011714324751,
+      "baseline_loss": 0.492655923775735,
+      "coverage": 0.7528089887640449,
+      "mean_radius": 0.798136457484152,
+      "samples": 89
+    },
+    {
+      "seed": 4002,
+      "moto": false,
+      "model": {
+        "intercept": 0.9,
+        "sqrt_seconds_gain": 0.0
+      },
+      "loss": 0.07306090254245182,
+      "baseline_loss": 0.027523825841281692,
+      "coverage": 1.0,
+      "mean_radius": 0.9000000000000001,
+      "samples": 129
+    },
+    {
+      "seed": 4003,
+      "moto": false,
+      "model": {
+        "intercept": 0.75,
+        "sqrt_seconds_gain": 0.05
+      },
+      "loss": 0.10593441671427578,
+      "baseline_loss": 0.2854334607268733,
+      "coverage": 0.7708333333333334,
+      "mean_radius": 0.8260783690142706,
+      "samples": 144
+    },
+    {
+      "seed": 4004,
+      "moto": false,
+      "model": {
+        "intercept": 0.9,
+        "sqrt_seconds_gain": 0.0
+      },
+      "loss": 0.03477489173025762,
+      "baseline_loss": 0.22465078084502968,
+      "coverage": 1.0,
+      "mean_radius": 0.9000000000000005,
+      "samples": 116
+    },
+    {
+      "seed": 4005,
+      "moto": false,
+      "model": {
+        "intercept": 0.7000000000000001,
+        "sqrt_seconds_gain": 0.05
+      },
+      "loss": 0.08631289671670621,
+      "baseline_loss": 0.22550267445150832,
+      "coverage": 0.6875,
+      "mean_radius": 0.7391629703148711,
+      "samples": 96
+    },
+    {
+      "seed": 4006,
+      "moto": false,
+      "model": {
+        "intercept": 0.9,
+        "sqrt_seconds_gain": 0.0
+      },
+      "loss": 0.0670139730814802,
+      "baseline_loss": 0.05609056262071744,
+      "coverage": 1.0,
+      "mean_radius": 0.9000000000000004,
+      "samples": 164
+    },
+    {
+      "seed": 4011,
+      "moto": false,
+      "model": {
+        "intercept": 0.9,
+        "sqrt_seconds_gain": 0.0
+      },
+      "loss": 0.0642989187208796,
+      "baseline_loss": 0.039841123251732086,
+      "coverage": 1.0,
+      "mean_radius": 0.9000000000000004,
+      "samples": 75
+    },
+    {
+      "seed": 4024,
+      "moto": false,
+      "model": {
+        "intercept": 0.9,
+        "sqrt_seconds_gain": 0.0
+      },
+      "loss": 0.07402357279948482,
+      "baseline_loss": 0.01802357279948483,
+      "coverage": 1.0,
+      "mean_radius": 0.9000000000000001,
+      "samples": 72
+    },
+    {
+      "seed": 4000,
+      "moto": true,
+      "model": {
+        "intercept": 0.5,
+        "sqrt_seconds_gain": 0.4
+      },
+      "loss": 0.06338852264718825,
+      "baseline_loss": 0.0665204072517855,
+      "coverage": 0.9891304347826086,
+      "mean_radius": 0.8564619113656973,
+      "samples": 92
+    },
+    {
+      "seed": 4002,
+      "moto": true,
+      "model": {
+        "intercept": 0.55,
+        "sqrt_seconds_gain": 0.4
+      },
+      "loss": 0.0824037403495228,
+      "baseline_loss": 0.027898609830997127,
+      "coverage": 1.0,
+      "mean_radius": 0.9333819112055061,
+      "samples": 54
+    },
+    {
+      "seed": 4003,
+      "moto": true,
+      "model": {
+        "intercept": 0.4,
+        "sqrt_seconds_gain": 0.35000000000000003
+      },
+      "loss": 0.2729630394371651,
+      "baseline_loss": 0.5400903930348722,
+      "coverage": 0.7192982456140351,
+      "mean_radius": 1.0482141381384527,
+      "samples": 171
+    },
+    {
+      "seed": 4004,
+      "moto": true,
+      "model": {
+        "intercept": 0.30000000000000004,
+        "sqrt_seconds_gain": 0.55
+      },
+      "loss": 0.06875566208953397,
+      "baseline_loss": 0.30897126764146726,
+      "coverage": 0.8596491228070176,
+      "mean_radius": 1.1006195626512782,
+      "samples": 114
+    },
+    {
+      "seed": 4005,
+      "moto": true,
+      "model": {
+        "intercept": 0.30000000000000004,
+        "sqrt_seconds_gain": 0.55
+      },
+      "loss": 0.10000361138688728,
+      "baseline_loss": 0.33569609690641844,
+      "coverage": 0.8823529411764706,
+      "mean_radius": 1.3758387206225722,
+      "samples": 119
+    },
+    {
+      "seed": 4006,
+      "moto": true,
+      "model": {
+        "intercept": 0.4,
+        "sqrt_seconds_gain": 0.35000000000000003
+      },
+      "loss": 0.13212889579253628,
+      "baseline_loss": 0.41719495057009914,
+      "coverage": 0.6698113207547169,
+      "mean_radius": 0.8612742411928653,
+      "samples": 106
+    },
+    {
+      "seed": 4011,
+      "moto": true,
+      "model": {
+        "intercept": 0.30000000000000004,
+        "sqrt_seconds_gain": 0.6000000000000001
+      },
+      "loss": 0.11925647001469654,
+      "baseline_loss": 0.03476209345093142,
+      "coverage": 1.0,
+      "mean_radius": 1.3914513243435749,
+      "samples": 155
+    },
+    {
+      "seed": 4024,
+      "moto": true,
+      "model": {
+        "intercept": 0.30000000000000004,
+        "sqrt_seconds_gain": 0.6000000000000001
+      },
+      "loss": 0.09867602250895355,
+      "baseline_loss": 0.12877256007586996,
+      "coverage": 0.9777777777777777,
+      "mean_radius": 1.3877449621501636,
+      "samples": 180
+    }
+  ],
+  "nonworse_class_map_folds": 10,
+  "total_class_map_folds": 16,
+  "baseline_mean_loss": 0.2018517689421752,
+  "candidate_mean_loss": 0.11172479424778094,
+  "supported_for_exploratory_closed_loop": false,
+  "limitations": [
+    "Empirical current-position residual quantile, not guaranteed safety probability.",
+    "Conditional on older policy trajectories; closed-loop validation required.",
+    "No seed/weather/GT at runtime."
+  ]
+}

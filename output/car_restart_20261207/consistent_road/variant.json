@@ -1,0 +1,14 @@
+{
+  "name": "CAR-GRID1",
+  "basis": "GitHub original + road-only width correction",
+  "change": "Use the same camera-derived physical width for candidate lateral bounds, road cost and near-edge steering selection",
+  "no_new_thresholds": true,
+  "no_gt_inputs": true,
+  "production_enabled": false,
+  "known_risks": [
+    "NN width error may remove useful routes",
+    "Different grid spacing changes vehicle encounters",
+    "May still stall or add collision"
+  ],
+  "status": "Rejected after3map closed-loop test"
+}

@@ -1,0 +1,50 @@
+{
+  "checked_client_date": "2026-12-06",
+  "official_repository": "https://github.com/hyuaisl/aiad",
+  "scope": "Read-only official environment and assignment rule verification; no remote mutations",
+  "all_match": true,
+  "files": [
+    {
+      "path": "ASSIGNMENT_README.md",
+      "local_git_blob": "f7e3b349b56594830a0a7da4167e3dc125a4f390",
+      "official_git_blob": "f7e3b349b56594830a0a7da4167e3dc125a4f390",
+      "matches": true
+    },
+    {
+      "path": "env/assignment3_camera.py",
+      "local_git_blob": "d86cb2eb3fc9299d751f9bec29621ef046188219",
+      "official_git_blob": "d86cb2eb3fc9299d751f9bec29621ef046188219",
+      "matches": true
+    },
+    {
+      "path": "env/assignment3_scene.py",
+      "local_git_blob": "df026dc90d04fa55d0562d84e7fb4ec532a2064e",
+      "official_git_blob": "df026dc90d04fa55d0562d84e7fb4ec532a2064e",
+      "matches": true
+    },
+    {
+      "path": "env/assignment3_sim.py",
+      "local_git_blob": "f85a49a5c5b1444fe275926cf39025c37fd5ebe2",
+      "official_git_blob": "f85a49a5c5b1444fe275926cf39025c37fd5ebe2",
+      "matches": true
+    },
+    {
+      "path": "env/local.py",
+      "local_git_blob": "90bb7445f4b7f9ea5c7e83dc0f02085828d45c14",
+      "official_git_blob": "90bb7445f4b7f9ea5c7e83dc0f02085828d45c14",
+      "matches": true
+    },
+    {
+      "path": "env/local_controller.py",
+      "local_git_blob": "6563a68d194cd2de5eba6429fcb59e36001d4951",
+      "official_git_blob": "6563a68d194cd2de5eba6429fcb59e36001d4951",
+      "matches": true
+    },
+    {
+      "path": "launch.py",
+      "local_git_blob": "f734344eb21e5bd9c8fe06dc0d0425f64013aa0c",
+      "official_git_blob": "f734344eb21e5bd9c8fe06dc0d0425f64013aa0c",
+      "matches": true
+    }
+  ]
+}

@@ -79,6 +79,7 @@ class RoadPerception:
     road_valid_k: np.ndarray = field(default_factory=lambda: np.zeros(8, dtype=np.float64))
     road_cov: float = 1.0
     near_road_cov: float = 1.0
+    physical_half_width_est: float | None = None
 
 
 class PerspectivePerception:
@@ -126,6 +127,8 @@ class PerspectivePerception:
         self._stop_y = self._row_y[self._stop_rows]
 
         self._half_width_ema = 4.3
+        self._physical_half_width = 4.3
+        self._physical_hw_samples = deque(maxlen=45)
         self._hw_samples = []
         self._hw_locked = False
         self._prev_poly = np.array([0.0, 0.0, 0.0], dtype=np.float64)
@@ -306,6 +309,7 @@ class PerspectivePerception:
 
     def _update_half_width(self, widths_obs: list[float], hw_nn: float) -> float:
         if not self._hw_locked:
+            self._physical_hw_samples.append(float(np.clip(hw_nn, 3.6, 5.0)))
             if len(widths_obs) >= 6:
                 self._hw_samples.append(_clip_f(float(np.median(widths_obs)), 3.6, 5.0))
             elif self._frame_idx <= 40:
@@ -314,6 +318,7 @@ class PerspectivePerception:
                 self._half_width_ema = float(np.median(self._hw_samples[-45:]))
             if self._frame_idx >= 100 and len(self._hw_samples) >= 35:
                 self._hw_locked = True
+            self._physical_half_width = float(np.median(self._physical_hw_samples))
         return self._half_width_ema
 
     def _fuse_centerline_samples(self, ys_obs, xs_obs, ws_obs, rx_nn, rv_nn, road_cov: float):
@@ -420,7 +425,7 @@ class PerspectivePerception:
 
         obstacles = self._decode_obstacles(hm_p, reg, coeffs, hw, curvature, road_cov, len(ys_obs), rx_nn, valid_nn_k)
         return RoadPerception(
-            half_width_est=hw, poly_coeffs=coeffs, curvature=curvature,
+            half_width_est=hw, physical_half_width_est=self._physical_half_width, poly_coeffs=coeffs, curvature=curvature,
             confidence=min(1.0, len(ys_obs) / 25.0), obstacles=obstacles, traffic_light=tl,
             q_ego_nn=q_ego_nn, b0_nn=b0_nn, y_samples_cnt=len(ys_obs),
             y_max_sample=max(ys_obs) if ys_obs else (float(ROAD_Y_K[rv_nn > 0.5].max()) if np.any(rv_nn > 0.5) else 25.0),

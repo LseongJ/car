@@ -1,0 +1,23 @@
+{
+  "status": "designed_not_implemented",
+  "basis": "Retain CAR-POSE1-U9of10 strict comparator, original07cb202 and local-before remain separate",
+  "findings": [
+    "Tracking Pq is initialized but not updated; lateral velocity decays rapidly when unobserved. This is a structural modeling issue, not proof that removing decay alone is safe.",
+    "All-infeasible contact-first recovery regresses road or completion; braking candidates must respect yield cooldown.",
+    "Post-selection road-boundary target clipping changes the executed trajectory without rechecking obstacle space-time clearance. EDGE2fixed road scores on4cases but caused a rear motorcycle contact on1003.",
+    "Raw rollout steering already failed; do not replace stable PP with scored first steer without validating the full trajectory model."
+  ],
+  "next_steps": [
+    "Audit EDGE2seed1003time52..57 to separate changes in actual path, braking cause, and rear-track error. Physical contact56.64sec progress28.60%, sport motorcycle rear3.45m; cmd3.5 but actual9.84kmh.",
+    "Model stable PP execution inside candidate prediction, rather than modifying the chosen path afterward. Use camera-observed road boundaries and tracked object envelopes together in the same ego Cartesian frame.",
+    "First verify same-input command/pose consistency and simple independently defined geometric scenarios; then closed-loop cause maps plus original10map regression.",
+    "Keep future6000-series maps untouched until a frozen candidate passes development/regression.",
+    "Repeat unmodified official50Hz sequentially across environments and compare with original before promoting any source."
+  ],
+  "self_review": [
+    "Changing execution after scoring has repeatedly traded road containment for collision risk; reject that approach as a complete solution.",
+    "Increasing uncertainty indiscriminately can cause200sDNF; empirical quantiles are not guaranteed safety bounds.",
+    "145 or more trials over reused maps are not145 independent maps.",
+    "No new source should replace root until full-loop performance evidence meets the safety and200s completion criteria."
+  ]
+}

@@ -1,0 +1,17 @@
+﻿variant,seed,finished,elapsed,progress,lane_reward,collision_count,traffic_violations,termination_reason
+github_original,527,True,145.74,100.0,100.0,0,0,finished
+local_before,527,True,162.18,100.0,100.0,0,0,finished
+github_original,1003,True,183.20000000000002,100.0,99.93858117254194,0,0,finished
+local_before,1003,False,200.0,95.43912232992734,95.43912232992734,0,0,time_limit
+github_original,4002,True,163.64000000000001,100.0,100.0,0,0,finished
+local_before,4002,True,171.94,100.0,99.95614546535616,0,0,finished
+github_original,4003,True,165.5,100.0,100.0,0,0,finished
+local_before,4003,True,166.92000000000002,100.0,100.0,0,0,finished
+github_original,4005,True,146.12,100.0,100.0,0,0,finished
+local_before,4005,True,139.46,100.0,100.0,0,0,finished
+github_original,4006,True,173.56,100.0,99.55948984385311,0,0,finished
+local_before,4006,True,173.86,100.0,99.91999713170173,0,0,finished
+github_original,4011,True,161.92000000000002,100.0,99.82089492780788,0,0,finished
+local_before,4011,True,171.6,100.0,99.93240495363139,0,0,finished
+github_original,4024,True,142.84,100.0,100.0,0,0,finished
+local_before,4024,True,145.22,100.0,100.0,0,0,finished

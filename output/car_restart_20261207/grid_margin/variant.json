@@ -1,0 +1,10 @@
+{
+  "name": "CAR-GRID4-U",
+  "change": "Empirical current lateral pose uncertainty margin, never below original0.26",
+  "offline_qualification": false,
+  "reason_for_exploration": "Mean pinball improves30percent but only5/8maps nonworse; needs direct normal-map and task-score testing, not acceptance from proxy",
+  "status": "Exploratory closed-loop test only; offline screen did not qualify",
+  "production_enabled": false,
+  "no_gt_policy_inputs": true,
+  "adoption_gate_unchanged": "Every required run must finish by200s with0collision0red100lane"
+}

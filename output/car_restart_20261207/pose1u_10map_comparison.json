@@ -1,0 +1,479 @@
+{
+  "candidate": "CAR-POSE1-U",
+  "mode": "fresh_process_lockstep_only",
+  "original": {
+    "unique_maps": 10,
+    "finished": 10,
+    "strict_pass": 7,
+    "collision_count": 0,
+    "red_count": 0,
+    "mean_time": 151.31
+  },
+  "candidate_metrics": {
+    "unique_maps": 10,
+    "finished": 10,
+    "strict_pass": 9,
+    "collision_count": 0,
+    "red_count": 0,
+    "mean_time": 161.246
+  },
+  "comparison": [
+    {
+      "seed": 527,
+      "weather": "cloudy",
+      "road_width": 8.818254012162283,
+      "original": {
+        "progress": 100.0,
+        "center": 31.100567964099934,
+        "elapsed": 145.74,
+        "lap_time": 145.74,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          145.74
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      },
+      "candidate": {
+        "progress": 100.0,
+        "center": 33.56415869162998,
+        "elapsed": 147.46,
+        "lap_time": 147.46,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          147.46
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      }
+    },
+    {
+      "seed": 1003,
+      "weather": "sunset",
+      "road_width": 7.842482319543739,
+      "original": {
+        "progress": 100.0,
+        "center": 31.61754578947768,
+        "elapsed": 183.20000000000002,
+        "lap_time": 183.20000000000002,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          183.20000000000002
+        ],
+        "lane_reward": 99.93858117254194,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      },
+      "candidate": {
+        "progress": 100.0,
+        "center": 33.216382281689775,
+        "elapsed": 185.20000000000002,
+        "lap_time": 185.20000000000002,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          185.20000000000002
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      }
+    },
+    {
+      "seed": 4000,
+      "weather": "sunset",
+      "road_width": 9.282166727120131,
+      "original": {
+        "progress": 100.0,
+        "center": 31.387603777368355,
+        "elapsed": 112.66,
+        "lap_time": 112.66,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          112.66
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      },
+      "candidate": {
+        "progress": 100.0,
+        "center": 33.50736806676508,
+        "elapsed": 124.44,
+        "lap_time": 124.44,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          124.44
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      }
+    },
+    {
+      "seed": 4002,
+      "weather": "cloudy",
+      "road_width": 7.6265601389061635,
+      "original": {
+        "progress": 100.0,
+        "center": 34.21342768188918,
+        "elapsed": 163.64000000000001,
+        "lap_time": 163.64000000000001,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          163.64000000000001
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      },
+      "candidate": {
+        "progress": 100.0,
+        "center": 34.75278524801384,
+        "elapsed": 184.38,
+        "lap_time": 184.38,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          184.38
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      }
+    },
+    {
+      "seed": 4003,
+      "weather": "night",
+      "road_width": 9.889719556361829,
+      "original": {
+        "progress": 100.0,
+        "center": 36.10885773276487,
+        "elapsed": 165.5,
+        "lap_time": 165.5,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          165.5
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      },
+      "candidate": {
+        "progress": 100.0,
+        "center": 33.81204583881088,
+        "elapsed": 168.92000000000002,
+        "lap_time": 168.92000000000002,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          168.92000000000002
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      }
+    },
+    {
+      "seed": 4004,
+      "weather": "clear",
+      "road_width": 9.750287062603856,
+      "original": {
+        "progress": 100.0,
+        "center": 33.47768163904987,
+        "elapsed": 117.92,
+        "lap_time": 117.92,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          117.92
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      },
+      "candidate": {
+        "progress": 100.0,
+        "center": 32.10573741489191,
+        "elapsed": 127.22,
+        "lap_time": 127.22,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          127.22
+        ],
+        "lane_reward": 98.2819397154566,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      }
+    },
+    {
+      "seed": 4005,
+      "weather": "cloudy",
+      "road_width": 9.811788294191476,
+      "original": {
+        "progress": 100.0,
+        "center": 34.35267166428426,
+        "elapsed": 146.12,
+        "lap_time": 146.12,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          146.12
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      },
+      "candidate": {
+        "progress": 100.0,
+        "center": 34.16126230385242,
+        "elapsed": 147.02,
+        "lap_time": 147.02,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          147.02
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      }
+    },
+    {
+      "seed": 4006,
+      "weather": "sunset",
+      "road_width": 7.586855070734832,
+      "original": {
+        "progress": 100.0,
+        "center": 32.43265309861831,
+        "elapsed": 173.56,
+        "lap_time": 173.56,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          173.56
+        ],
+        "lane_reward": 99.55948984385311,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      },
+      "candidate": {
+        "progress": 100.0,
+        "center": 35.23586051635134,
+        "elapsed": 176.14000000000001,
+        "lap_time": 176.14000000000001,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          176.14000000000001
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      }
+    },
+    {
+      "seed": 4011,
+      "weather": "clear",
+      "road_width": 7.57178493823459,
+      "original": {
+        "progress": 100.0,
+        "center": 33.650687309730124,
+        "elapsed": 161.92000000000002,
+        "lap_time": 161.92000000000002,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          161.92000000000002
+        ],
+        "lane_reward": 99.82089492780788,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      },
+      "candidate": {
+        "progress": 100.0,
+        "center": 37.88002135269353,
+        "elapsed": 189.84,
+        "lap_time": 189.84,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          189.84
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      }
+    },
+    {
+      "seed": 4024,
+      "weather": "night",
+      "road_width": 7.267614597959245,
+      "original": {
+        "progress": 100.0,
+        "center": 31.085575430868907,
+        "elapsed": 142.84,
+        "lap_time": 142.84,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          142.84
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      },
+      "candidate": {
+        "progress": 100.0,
+        "center": 32.97138806030985,
+        "elapsed": 161.84,
+        "lap_time": 161.84,
+        "lap_finished": true,
+        "completed_laps": 1,
+        "target_laps": 1,
+        "lap_times": [
+          161.84
+        ],
+        "lane_reward": 100.0,
+        "collision_count": 0,
+        "traffic_violations": 0,
+        "lane_departure": false,
+        "off_road_seconds": 0.0,
+        "stopped_seconds": 0.0,
+        "lane_departure_timeout": false,
+        "termination_reason": "finished"
+      }
+    }
+  ],
+  "promoted": false,
+  "next": "New4004regression has exact command replay and decision audit; coordinate-alignment ablations in iteration8. No prospective evaluation yet.",
+  "limitations": [
+    "All10 maps now development/regression, not untouched external evidence.",
+    "No new official50Hz candidate tests yet.",
+    "No averaging safety defects or treating DNFs as completed200sec laps."
+  ]
+}
