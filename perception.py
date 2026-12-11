@@ -236,35 +236,57 @@ class PerspectivePerception:
             self._sr_map_u, self._sr_map_v,
             interpolation=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0.0, 0.0, 0.0),
         )
-        road_s, lane_s, veh_s = sr_3ch[:, :, 0] > 0.45, sr_3ch[:, :, 1] > 0.40, sr_3ch[:, :, 2] > 0.35
+        road_raw = (sr_3ch[:, :, 0] > 0.45) | (sr_3ch[:, :, 1] > 0.40)
+        veh_s = sr_3ch[:, :, 2] > 0.35
+        row_road_m = self._sr_valid & road_raw
+        all_m = self._sr_valid & (road_raw | veh_s)
+        lane_m = (sr_3ch[:, :, 1] > 0.40) & (~veh_s)
+        has_road = np.any(row_road_m, axis=1)
+        all_cnt = np.count_nonzero(all_m, axis=1)
+        rr_b = np.ascontiguousarray(row_road_m, dtype=np.uint8).tobytes()
+        all_b = np.ascontiguousarray(all_m, dtype=np.uint8).tobytes()
+        mk_b = np.ascontiguousarray(lane_m, dtype=np.uint8).tobytes()
+        veh_b = np.ascontiguousarray(veh_s, dtype=np.uint8).tobytes()
+        w_row = self.bev_w
+
         pa, pb, pc = float(self._prev_poly[0]), float(self._prev_poly[1]), float(self._prev_poly[2])
         inv_dx = 1.0 / self.dx
         hw_px = self._half_width_ema * inv_dx
+        exp_cols = (pa * (self._sample_y * self._sample_y) + pb * self._sample_y + pc - self.x_min) * inv_dx
 
         ys_obs, xs_obs, ws_obs, widths_obs = [], [], [], []
         for i in range(len(self._sample_rows_arr)):
-            y_m = float(self._sample_y[i])
-            exp_col = (pa * y_m * y_m + pb * y_m + pc - self.x_min) * inv_dx
-            row_road = self._sr_valid[i] & (road_s[i] | lane_s[i])
-            cols = np.flatnonzero(self._sr_valid[i] & (road_s[i] | lane_s[i] | veh_s[i]))
-            if not np.any(row_road) or len(cols) < 15:
+            if not has_road[i] or int(all_cnt[i]) < 15:
                 continue
-            breaks = np.flatnonzero(np.diff(cols) > 4)
-            best_seg, best_sc = None, -1e9
-            for s_i, e_i in zip(np.r_[0, breaks + 1], np.r_[breaks, len(cols) - 1]):
-                c0, c1 = int(cols[s_i]), int(cols[e_i])
+            off = i * w_row
+            ra = all_b[off:off + w_row]
+            rrr = rr_b[off:off + w_row]
+            exp_col = float(exp_cols[i])
+            best_c0 = best_c1 = -1
+            best_sc = -1e9
+            pos = ra.find(b"\x01")
+            while pos != -1:
+                c0 = pos
+                c1 = c0
+                while True:
+                    gap = ra.find(b"\x01", c1 + 1, min(w_row, c1 + 5))
+                    if gap == -1:
+                        break
+                    c1 = gap
                 span = c1 - c0 + 1
-                if span < 12:
-                    continue
-                r_cnt = int(np.count_nonzero(row_road[c0:c1 + 1]))
-                if r_cnt >= max(5, int(0.30 * span)):
-                    sc = r_cnt - 0.35 * abs(0.5 * (c0 + c1) - exp_col)
-                    if sc > best_sc:
-                        best_sc, best_seg = sc, (c0, c1)
-            if best_seg is None:
+                if span >= 12:
+                    r_cnt = rrr[c0:c1 + 1].count(b"\x01")
+                    if r_cnt >= max(5, int(0.30 * span)):
+                        sc = r_cnt - 0.35 * abs(0.5 * (c0 + c1) - exp_col)
+                        if sc > best_sc:
+                            best_sc = sc
+                            best_c0, best_c1 = c0, c1
+                pos = ra.find(b"\x01", c1 + 5)
+            if best_c0 < 0:
                 continue
 
-            c0, c1 = best_seg
+            c0, c1 = best_c0, best_c1
+            y_m = float(self._sample_y[i])
             c_min, c_max = self._sr_vcols[i]
             left_clip, right_clip = (c0 <= c_min + 2), (c1 >= c_max - 2)
             span_px = c1 - c0
@@ -274,12 +296,18 @@ class PerspectivePerception:
             m_lo, m_hi = max(c0, int(exp_col - 1.6 * inv_dx)), min(c1, int(exp_col + 1.6 * inv_dx))
             mark_mid = None
             if m_hi >= m_lo:
-                mk = np.flatnonzero(lane_s[i, m_lo:m_hi + 1] & (~veh_s[i, m_lo:m_hi + 1]))
-                if 1 <= len(mk) <= 7:
-                    mark_mid = float(m_lo + int(mk[len(mk) >> 1]))
+                mk_sl = mk_b[off + m_lo:off + m_hi + 1]
+                mk_cnt = mk_sl.count(b"\x01")
+                if 1 <= mk_cnt <= 7:
+                    target_k = mk_cnt >> 1
+                    p_k = -1
+                    for _ in range(target_k + 1):
+                        p_k = mk_sl.find(b"\x01", p_k + 1)
+                    mark_mid = float(m_lo + p_k)
 
-            l_ok = not np.any(veh_s[i, c0:min(c1, c0 + 6)])
-            r_ok = not np.any(veh_s[i, max(c0, c1 - 5):c1 + 1])
+            vr = veh_b[off:off + w_row]
+            l_ok = (b"\x01" not in vr[c0:min(c1, c0 + 6)])
+            r_ok = (b"\x01" not in vr[max(c0, c1 - 5):c1 + 1])
             unclipped_ok = (not left_clip) and (not right_clip) and (6.4 * inv_dx <= span_px <= (12.5 * tilt + 2.0) * inv_dx)
 
             if unclipped_ok and l_ok and r_ok:

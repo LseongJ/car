@@ -169,6 +169,7 @@ class SpineTrack:
         is_moto = (int(det.cls_id) == 0) or (float(det.width) < 1.25)
         self.v_s = 2.5 if is_moto else 1.65
         self.v_q = 0.0
+        self.max_abs_vq = 0.0
         self.s_world_first = s_ego_cum + s_ob
         self.step_first = step_idx
         self.s_world_last = self.s_world_first
@@ -181,6 +182,7 @@ class SpineTrack:
         self.cls_probs[int(det.cls_id)] = 1.0
         self.width = float(det.width)
         self.length = float(det.length)
+        self.max_length = float(det.length)
         self.hits = 1
         self.missed = 0
         self.p_exist = 0.55
@@ -241,13 +243,14 @@ class SpineTrack:
                     max_m = 460
                 else:
                     max_m = 180 if self.s < 4.5 else 45
-                if self.s < 13.5 and (self.y_ego + 0.5 * self.length) > -2.6 and self.missed <= max_m:
+                in_plain_ahead = (self.s >= 8.5 and y_cam_near >= 3.8 and abs(self.x_ego) <= 0.65 * fov_hw)
+                if (not in_plain_ahead) and self.s < 13.5 and (self.y_ego + 0.5 * self.length) > -2.6 and self.missed <= max_m:
                     # Confirmed vehicle in side/hairpin blind spot: physically persistent while passing
                     self.p_exist = max(0.84, self.p_exist * 0.999)
                 else:
                     self.p_exist *= 0.96
             elif is_moto and (
-                (self.hits >= 40 and dt_span >= 0.40 and -6.2 <= self.s < 9.5 and (self.y_ego + 0.5 * self.length) > -3.8 and in_fov_conf <= 0.55 and self.missed <= 360)
+                (self.hits >= 40 and dt_span >= 0.40 and -6.2 <= self.s < 9.5 and (self.y_ego + 0.5 * self.length) > -3.8 and in_fov_conf <= 0.55 and self.missed <= (480 if (-1.5 <= self.s <= 4.5) else 360))
                 or (
                     self.hits >= 65 and dt_span >= 0.80
                     and (-11.5 if (self.hits >= 80 and abs(getattr(spine, "_last_kappa_s", 0.0)) >= 0.085 and self.missed >= 80) else (-9.0 if (self.hits >= 80 and self.missed >= 355) else -6.2)) <= self.s < 16.5
@@ -286,6 +289,7 @@ class SpineTrack:
             al = 0.35 if float(det.length) >= self.length else 0.06
             self.width = (1.0 - aw) * self.width + aw * float(det.width)
             self.length = (1.0 - al) * self.length + al * float(det.length)
+            self.max_length = max(self.max_length, self.length)
 
         edge_moto = (self.cls_id == 0 or self.width < 1.25) and self.hits >= 10 and (float(det.y_center) < 1.6 or abs(float(det.x_near)) > 0.86 * fov_hw_d)
         r_scale = 4.0 if (edge_moto or (self.hits >= 10 and (partial or float(det.score) < 0.36))) else 1.0
@@ -295,8 +299,11 @@ class SpineTrack:
         k0, k1 = self.Ps[0, 0] / sy_s, self.Ps[1, 0] / sy
         inn_s = s_meas - self.s
         is_moto_pre = (self.cls_id == 0) or (self.width < 1.25)
+        car_cropped = (not is_moto_pre) and self.hits >= 15 and (float(det.y_center) < 5.2 or abs(float(det.x_near)) > 0.65 * fov_hw_d)
         if is_moto_pre and float(det.score) >= 0.50 and inn_s < -0.5:
             k0 = max(k0, 0.35)
+        elif car_cropped and inn_s > 0.0:
+            k0 = min(k0, 0.05)
         self.s += k0 * inn_s
         is_moto = (self.cls_id == 0) or (self.width < 1.25)
         self.s_world_last = s_ego_cum + self.s
@@ -309,10 +316,10 @@ class SpineTrack:
         if (not is_moto) and dt_win >= 0.70 and self.hits >= 15:
             v_avg = (self._s_hist[-1][1] - self._s_hist[0][1]) / dt_win
             if (not self._was_moving) and v_avg < 0.42 and s_meas < 15.0:
-                self.v_s = 0.0
+                self.v_s = 0.95
             elif self._was_moving and dt_win >= 1.35 and v_avg < 0.30 and 7.8 <= s_meas < 15.5 and float(det.score) >= 0.60:
                 # Only decelerate an established moving vehicle when well clear of perspective/FOV cropping
-                self.v_s = max(0.0, 0.88 * self.v_s)
+                self.v_s = max(0.95, 0.88 * self.v_s)
             elif v_avg >= 0.45:
                 self.v_s = _clip(0.35 * (self.v_s + k1 * inn_s) + 0.65 * v_avg, 1.25, 1.78)
             else:
@@ -333,14 +340,17 @@ class SpineTrack:
         if float(det.score) < 0.36 and self.hits >= 10:
             kq *= 0.25
         if not is_moto:
+            if self.hits >= 15 and (float(det.y_center) < 5.2 or abs(float(det.x_near)) > 0.65 * fov_hw_d):
+                kq = min(kq, 0.02)
             self.q = (1.0 - kq) * self.q + kq * q_meas
             self.v_q = 0.0
         else:
             dq = q_meas - self.q
-            kq_m = 0.0 if (self.hits >= 10 and abs(float(det.x_near)) > 1.05 * fov_hw_d) else (0.08 if (edge_moto or abs(dq) >= 1.2 or float(det.score) < 0.40) else 0.35)
+            kq_m = 0.0 if (self.hits >= 10 and abs(float(det.x_near)) > 1.05 * fov_hw_d) else (0.08 if (edge_moto or float(det.score) < 0.40) else (0.45 if abs(dq) >= 1.0 else 0.38))
             self.q += kq_m * dq
             if not edge_moto:
-                self.v_q = _clip(0.88 * self.v_q + 0.12 * _clip(dq / 0.15, -0.8, 0.8), -0.65, 0.65)
+                self.v_q = _clip(0.82 * self.v_q + 0.18 * _clip(dq / 0.10, -1.60, 1.60), -1.60, 1.60)
+                self.max_abs_vq = max(0.992 * getattr(self, "max_abs_vq", 0.0), abs(self.v_q))
             else:
                 self.v_q *= 0.82
 
@@ -351,6 +361,10 @@ class SpineTrack:
 
 
 class OdomSpineTracker:
+    GHOST_MIN_MISSED = 60      # 이만큼(프레임) 못 본 트랙만 유령 후보
+    GHOST_Q_TOL = 1.2          # 새 트랙과 횡위치 차이 (m)
+    GHOST_S_AHEAD = 8.0        # 새 트랙이 이 거리(m) 안쪽 앞에 있으면 같은 차량으로 판단
+
     def __init__(self):
         self.spine = LocalRoadSpine()
         self.tracks: list[SpineTrack] = []
@@ -413,6 +427,31 @@ class OdomSpineTracker:
             rear_cut = -11.5 if (is_m_tr and tr.hits >= 80 and abs(kappa_s) >= 0.085 and tr.missed >= 80) else -5.2
             if tr.p_exist >= 0.25 and ((tr.s + 0.5 * tr.length) > rear_cut or (tr.y_ego + 0.5 * tr.length) > -3.8) and tr.s < 24.0:
                 kept.append(tr)
+        # 유령 트랙 제거 (12/7 조장 추가): 오래 못 본(coasting) 트랙이 있는데 같은 종류의 차량이
+        # 비슷한 횡위치·바로 앞에서 새 트랙으로 다시 잡히면, 같은 차량을 두 번 들고 있는 것이다.
+        # 오래된 트랙은 추정 속도가 틀려 뒤처진 위치에 남고, 안전 여유가 커져 차를 도로 끝으로 밀어낸다(seed 43).
+        fresh = [t for t in kept if t.missed == 0 and t.hits >= 3]
+        def _is_moto(t):
+            return (t.cls_id == 0) or (t.width < 1.25)
+        def _is_ghost_dup(tr):
+            if tr.missed >= self.GHOST_MIN_MISSED:
+                if any(
+                    f is not tr and _is_moto(f) == _is_moto(tr)
+                    and abs(f.q - tr.q) <= self.GHOST_Q_TOL
+                    and -1.0 <= (f.s - tr.s) <= self.GHOST_S_AHEAD
+                    for f in fresh
+                ):
+                    return True
+            if (not _is_moto(tr)) and tr.missed >= 15 and tr.hits <= 35 and tr.s >= 6.0:
+                fov_hw_t = (max(0.5, tr.y_ego - CAM_FWD_M) + 0.5) * 0.839
+                if abs(tr.x_ego) <= 0.72 * fov_hw_t and any(
+                    f is not tr and (not _is_moto(f))
+                    and abs(f.s - tr.s) <= 3.5 and abs(f.q - tr.q) <= 3.6
+                    for f in fresh
+                ):
+                    return True
+            return False
+        kept = [tr for tr in kept if not _is_ghost_dup(tr)]
         kept.sort(key=lambda t: (t.missed, -t.p_exist))
         self.tracks = kept[:14]
         return self.tracks

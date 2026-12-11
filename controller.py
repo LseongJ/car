@@ -16,11 +16,11 @@ from perception import PerspectivePerception, CAM_FORWARD_OFFSET_M
 from odom_spine import OdomSpineTracker
 
 WHEELBASE_M = 3.24
-EFF_WHEELBASE_M = 3.77  # Calibrated against Box2D CarRacing steering dynamics (3.24 / 0.86)
+EFF_WHEELBASE_M = 3.40  # Measured Box2D CarRacing steering dynamics (kap=0.122..0.125 @ 30 deg)
 REAR_AXLE_FROM_CENTER_M = 1.62
 CAR_FRONT_FROM_HULL_M = 2.60
 CAR_REAR_FROM_HULL_M = 2.40
-CAR_HALF_WIDTH_M = 1.38
+CAR_HALF_WIDTH_M = 1.26
 MAX_WHEEL_ANGLE_RAD = 0.40
 MAX_STEER_DEG = 30.0
 STEER_RATE_RAD_S = 1.50
@@ -216,6 +216,11 @@ class ObstacleTracker:
 class RolloutMPCDriver:
     """Unified Spatio-Temporal (q(t), v(t)) Rollout/MPC Autonomous Driver."""
 
+    PROGRESS_W = 175.0         # 진행(평균 속도) 보상 가중치. 클수록 빠르게 달린다 (주행시간 ↔ 위험)
+    TRACTION_GAP_MAX = 95.0    # 직진 시 목표 속도가 현재 속도보다 앞설 수 있는 최대 폭 (km/h)
+    TRACTION_GAP_MIN = 80.0    # 커브 탈출 시 허용 목표 속도 여유 폭 (km/h)
+    TRACTION_STEER_FULL = 18.0 # 이 조향각(도) 이상이면 최소 폭 적용
+
     def __init__(self, perception):
         self.perception = perception
         self.tracker = OdomSpineTracker()
@@ -254,7 +259,7 @@ class RolloutMPCDriver:
         self.dt_steps = np.array([0.08] * 5 + [0.18] * 10, dtype=np.float64)
         self.N = len(self.dt_steps)
         self.t_grid = np.cumsum(self.dt_steps)
-        self.v_cands_kmh = np.array([3.5, 7.5, 12.0, 17.0, 23.0, 30.0, 38.0, 46.0, 54.0], dtype=np.float64)
+        self.v_cands_kmh = np.array([6.0, 24.0, 42.0, 58.0, 72.0, 84.0, 92.0, 97.0, 100.0], dtype=np.float64)
 
     def _update_traffic_light(self, perc, speed_mps: float):
         """Bayesian belief filter for red-light stopping and green-light clearing."""
@@ -303,23 +308,21 @@ class RolloutMPCDriver:
         elif self.est_stop_dist is not None:
             self.est_stop_dist = max(0.0, self.est_stop_dist - speed_mps * DT)
 
-        lost_lim = 360 if self.holding_stop else (220 if (self.est_stop_dist is not None and self.est_stop_dist < 18.0) else 140)
+        lost_lim = 185 if self.holding_stop else (200 if (self.stop_line_hits > 0 and self.est_stop_dist is not None and self.est_stop_dist < 18.0) else 130)
         if self.signal_lost_frames > lost_lim and stop_bev is None:
             self.stopping_active = self.holding_stop = False
             self.est_stop_dist = None
             return None
 
         dist = self.est_stop_dist if self.est_stop_dist is not None else 10.0
-        dist_to_target = dist - 5.5
+        dist_to_target = dist - 2.6
         if not self.holding_stop and dist_to_target > 0.6 and not (speed_mps < 0.4 and dist <= 12.5):
-            return float(np.clip(math.sqrt(max(0.0, 2.0 * 2.2 * dist_to_target)) * 3.6, 5.0, 32.0))
+            return float(np.clip(math.sqrt(max(0.0, 2.0 * 34.0 * dist_to_target)) * 3.6, 5.0, 100.0))
 
         self.holding_stop = True
         self.wait_frames += 1
         if self.wait_frames > 135 and (stop_bev is None or stop_bev > 2.0):
             self.creep_frames += 1
-            if self.creep_count < 2 and self.signal_lost_frames > 170:
-                self.signal_lost_frames = 170
             if self.creep_frames <= 30:
                 return 8.0
             self.creep_count += 1
@@ -356,9 +359,24 @@ class RolloutMPCDriver:
         theta0 = -math.atan(b_near)
         kappa_signed = (2.0 * a) / (norm_b ** 3)
         curv = perc.curvature
-        self.curvature_hold = max(curv, self.curvature_hold * (0.982 if abs(steering_deg) >= 8.0 else 0.968))
+        self.curvature_hold = max(curv, self.curvature_hold * (0.982 if abs(steering_deg) >= 8.0 else (0.94 if curv < 0.02 else 0.968)))
         eff_curv = max(curv, 0.72 * self.curvature_hold, 0.055 * max(0.0, abs(b) - 0.85))
         return hw, a, b, c, q_cam, q0, theta0, kappa_signed, eff_curv, off_road
+
+    @staticmethod
+    def _is_inside_curve_blind_moto(tr: TrackedObstacle, q0: float, kappa_signed: float, eff_curv: float) -> bool:
+        """Return True when a blind motorcycle is alongside on the inside while ego passes on the outside."""
+        is_moto = (tr.cls_id == 0) or (tr.width < 1.25)
+        return (
+            is_moto
+            and tr.hits >= 60
+            and tr.missed >= 60
+            and eff_curv >= 0.055
+            and (kappa_signed * tr.q) > 0.0
+            and (kappa_signed * q0) < 0.0
+            and abs(tr.q - q0) >= 2.2
+            and -0.5 <= tr.y_center <= 4.5
+        )
 
     def _build_candidate_grid(self, hw: float, a: float, b: float, c: float, q_cam: float,
                               q0: float, kappa_signed: float, eff_curv: float,
@@ -370,18 +388,25 @@ class RolloutMPCDriver:
         chord_buf = 0.34 + 0.10 * margin_scale * min(1.0, eff_curv / 0.04) + 1.25 * min(eff_curv, 0.09) + 1.0 * max(0.0, min(eff_curv, 0.11) - 0.05)
         edge_margin0 = float(np.clip(wheel_reach0 + chord_buf, 1.54, max(1.54, hw - 0.35)))
         q_safe_lim = max(0.30, hw - edge_margin0)
+        q_old_lim = q_safe_lim
+        if hw >= 4.0 and any(self._is_inside_curve_blind_moto(tr, q0, kappa_signed, eff_curv) for tr in tracks):
+            q_safe_lim = max(q_safe_lim, min(hw - 1.35, q_safe_lim + 0.45))
 
         extra_q = [float(np.clip(self.prev_target_q, -q_safe_lim, q_safe_lim))]
         if eff_curv > 0.035 and abs(kappa_signed) > 0.015:
-            extra_q.append(-math.copysign(min(q_safe_lim, 0.35 * hw), kappa_signed))
-        q_cands = np.unique(np.round(np.r_[np.linspace(-q_safe_lim, q_safe_lim, 13), extra_q], 3))
+            extra_q.append(-math.copysign(min(q_old_lim, 0.35 * hw), kappa_signed))
+        if q_safe_lim > q_old_lim:
+            outer_pts = np.linspace(q_old_lim, q_safe_lim, 4)
+            extra_q.extend(outer_pts.tolist())
+            extra_q.extend((-outer_pts).tolist())
+        q_cands = np.unique(np.round(np.r_[np.linspace(-q_old_lim, q_old_lim, 13), extra_q], 3))
 
         min_ahead_clear, has_close_lat_obs = 99.0, False
         for tr in tracks:
             y_c_ob = max(0.0, tr.y_center - CAM_FORWARD_OFFSET_M)
             sl_ob = 2.0 * a * y_c_ob + b
             x_ob_ego = (a * y_c_ob * y_c_ob + b * y_c_ob + c) + tr.q / math.hypot(1.0, sl_ob)
-            if -1.0 < tr.y_center < 10.5 and (
+            if -3.2 < tr.y_center < 10.5 and (
                 abs(tr.q - q0) < (CAR_HALF_WIDTH_M + 0.5 * tr.width + 0.70)
                 or (tr.y_center > 0.8 and abs(x_ob_ego) < (CAR_HALF_WIDTH_M + 0.5 * tr.width + 0.65))
             ):
@@ -395,11 +420,12 @@ class RolloutMPCDriver:
         v_cands_kmh = self.v_cands_kmh.copy()
         if tl_cap_kmh is not None:
             v_cands_kmh = np.array([0.0], dtype=np.float64) if tl_cap_kmh <= 0.5 else np.minimum(v_cands_kmh, tl_cap_kmh)
-        elif self.yield_cooldown == 0 and self.yield_hold_frames < 90 and self.prev_speed_cmd <= 5.5:
+        elif self.yield_cooldown == 0 and self.yield_hold_frames < 90 and self.prev_speed_cmd <= 6.5:
             if any(
-                tr.hits >= 12 and tr.missed <= 30 and -1.5 <= tr.y_center <= 8.5
-                and tr.v_ob_y >= 0.75
-                and abs(tr.q - q0) < (CAR_HALF_WIDTH_M + 0.5 * tr.width + 2.80)
+                (tr.cls_id == 0 or tr.width < 1.25)
+                and tr.hits >= 15 and tr.missed <= 12 and 0.2 <= tr.y_center <= 4.6
+                and 0.55 <= tr.v_ob_y <= 1.50
+                and abs(tr.q - q0) < (CAR_HALF_WIDTH_M + 0.5 * tr.width + 0.55)
                 for tr in tracks
             ):
                 v_cands_kmh = np.r_[0.0, v_cands_kmh]
@@ -422,20 +448,15 @@ class RolloutMPCDriver:
         for step_i in range(self.N):
             dt = float(self.dt_steps[step_i])
             dv = v_tgt_mps - v
-            tau = np.where(dv >= 0.0, 0.28, 0.14)
+            tau = np.where(dv >= 0.0, 0.12, 0.05)
             v = np.maximum(0.0, v + dv * (1.0 - np.exp(-dt / tau)))
 
-            la_base = np.clip(5.2 + 0.22 * v - 16.0 * min(eff_curv, 0.11), 3.6, 12.5)
             dq_err = q_tgt - q
-            la_dist = np.where(np.abs(dq_err) > 1.0, np.maximum(3.4, 0.72 * la_base), la_base)
-            k_loc = kappa_signed * math.exp(-0.45 * float(self.t_grid[step_i]))
-            x_la_local = dq_err + 0.5 * k_loc * (la_dist * la_dist)
-            sin_t, cos_t = np.sin(th), np.cos(th)
-            x_ego = x_la_local * cos_t - la_dist * sin_t
-            y_ego = x_la_local * sin_t + la_dist * cos_t + REAR_AXLE_FROM_CENTER_M
-            delta_pp = np.arctan2(2.0 * WHEELBASE_M * x_ego, np.maximum(1.5, x_ego * x_ego + y_ego * y_ego))
-            delta_st = 0.30 * (-th) + np.arctan2(0.85 * dq_err, np.maximum(v, 2.2))
-            d_cmd = np.clip(0.72 * delta_pp + 0.28 * delta_st, -MAX_WHEEL_ANGLE_RAD, MAX_WHEEL_ANGLE_RAD)
+            k_loc = kappa_signed * math.exp(-0.22 * float(self.t_grid[step_i]))
+            k_path = k_loc / np.clip(1.0 - k_loc * q, 0.55, 1.85)
+            delta_ff = np.arctan(EFF_WHEELBASE_M * k_path)
+            d_fb = np.arctan2(1.15 * dq_err, np.maximum(v, 3.5)) - 0.55 * th
+            d_cmd = np.clip(delta_ff + d_fb, -MAX_WHEEL_ANGLE_RAD, MAX_WHEEL_ANGLE_RAD)
             if step_i == 0:
                 steer0_deg = (d_cmd / MAX_WHEEL_ANGLE_RAD) * MAX_STEER_DEG
             max_d = STEER_RATE_RAD_S * dt
@@ -456,7 +477,7 @@ class RolloutMPCDriver:
         K, nv = len(q_tgt), len(v_cands_kmh)
 
         # 1. Road boundary & wheel-reach cost
-        wheel_reach = 1.10 * np.cos(th_arr) + 1.50 * np.abs(np.sin(th_arr)) + 0.26 + 1.25 * min(eff_curv, 0.09)
+        wheel_reach = 1.08 * np.cos(th_arr) + 1.45 * np.abs(np.sin(th_arr)) + 0.22 + 0.72 * min(eff_curv, 0.09)
         edge_viol = np.maximum(0.0, np.abs(q_arr) + wheel_reach - hw)
         near_edge = np.maximum(0.0, np.abs(q_arr) + wheel_reach - (hw - 0.20))
         rec_w = np.linspace(0.4, 2.2, self.N)[None, :]
@@ -473,10 +494,10 @@ class RolloutMPCDriver:
                 if float(rv_k[idx_k]) > 0.55:
                     dx_bend = abs(float(rx_k[idx_k]) - (b * y_k + c0_road))
                     k_far = max(k_far, min(0.115, (2.0 * dx_bend) / (max(36.0, (y_k - 2.0) ** 2) * b_sq_norm)))
-        curv_spd = max(eff_curv, 1.25 * k_far)
-        a_lat_max = 1.85 + 3.25 * math.exp(-curv_spd / 0.032)
+        curv_spd = max(eff_curv, k_far)
+        a_lat_max = 66.0 + 24.0 * math.exp(-curv_spd / 0.09)
         alat_excess = np.maximum(0.0, np.maximum(alat_arr, (v_arr * v_arr) * curv_spd) - a_lat_max)
-        v_hdg_cap = 54.0 / (1.0 + 1.15 * max(0.0, abs(b) - 0.22) + 2.4 * max(0.0, abs(b) - 0.90))
+        v_hdg_cap = 100.0 / (1.0 + 0.50 * max(0.0, abs(b) - 0.34) + 1.50 * max(0.0, abs(b) - 0.84))
         v_hdg_ex = np.maximum(0.0, v_arr * 3.6 - v_hdg_cap)
         cost_grip = np.sum(120.0 * alat_excess * alat_excess + 20.0 * alat_excess + 0.8 * v_hdg_ex * v_hdg_ex, axis=1)
 
@@ -487,17 +508,25 @@ class RolloutMPCDriver:
         sin_th = np.sin(th_arr)
         th0_f = float(th_arr[0, 0])
         s_front_ego, q_front_ego = s_arr + 1.30, q_arr + 1.30 * sin_th
-        s_rear_ego, q_rear_ego = s_arr - 1.80, q_arr - 1.00 * math.sin(th0_f)
-        w_sub_lat = np.maximum(CAR_HALF_WIDTH_M, 1.18 * np.cos(th_arr) + 1.32 * np.abs(sin_th))
-        w_sub_rear = max(CAR_HALF_WIDTH_M, 1.18 * math.cos(th0_f) + 1.32 * abs(math.sin(th0_f)))
+        s_rear_ego, q_rear_ego = s_arr - 2.35, q_arr - 1.35 * math.sin(th0_f)
+        w_sub_lat = np.maximum(CAR_HALF_WIDTH_M, 1.12 * np.cos(th_arr) + 1.24 * np.abs(sin_th))
+        w_sub_rear = max(CAR_HALF_WIDTH_M, 1.12 * math.cos(th0_f) + 1.24 * abs(math.sin(th0_f)))
         t_vec = self.t_grid[None, :]
         time_w = np.exp(-0.28 * t_vec)
 
+        live_tracks = [ot for ot in tracks if ot.missed == 0 and ot.hits >= 6]
         for tr in tracks:
             if tr.hits < 2 or (tr.hits == 2 and tr.missed >= 2):
                 continue
             is_moto = (tr.cls_id == 0) or (tr.width < 1.25)
             if tr.hits < 10 and tr.missed > (18 if is_moto else 10):
+                continue
+            if tr.missed >= 4 and tr.hits <= 30 and any(
+                ((ot.cls_id == 0) or (ot.width < 1.25)) == is_moto
+                and abs(tr.y_center - ot.y_center) <= 3.0
+                and abs(tr.q - ot.q) <= 1.35
+                for ot in live_tracks
+            ):
                 continue
             sharp_c_m = is_moto and tr.hits >= 80 and eff_curv >= 0.085 and tr.missed >= 80
             st_rear_m = is_moto and tr.hits >= 100 and 50 <= tr.missed <= 90 and eff_curv < 0.085 and speed_mps >= 2.8
@@ -505,12 +534,14 @@ class RolloutMPCDriver:
             if ((tr.y_center + 0.5 * tr.length) < (-11.5 if sharp_c_m else (-8.5 if curve_rear_m else -5.2)) and (getattr(tr, "y_ego", tr.y_center) + 0.5 * tr.length) < (-11.5 if sharp_c_m else (-8.5 if curve_rear_m else -3.8))) or tr.y_center > 26.0:
                 continue
             if is_moto:
-                if tr.hits >= 80 and (-11.5 if sharp_c_m else (-8.5 if curve_rear_m else 0.0)) <= tr.y_center < 12.0:
-                    max_persist = 750 if (0.0 <= tr.y_center < 5.0 and abs(tr.q) < 1.75 and abs(tr.q - q0) < 3.4) else 550
+                if tr.y_center < 1.5 and abs(tr.q - q0) >= 1.35:
+                    max_persist = 65
+                elif tr.hits >= 80 and (-11.5 if sharp_c_m else (-8.5 if curve_rear_m else 0.0)) <= tr.y_center < 12.0:
+                    max_persist = 110 if abs(tr.q - q0) >= 1.5 else 200
                 elif (tr.hits >= 40 and tr.y_center < 9.5) or (tr.hits >= 65 and tr.y_center < 16.5):
-                    max_persist = 360
+                    max_persist = 100 if abs(tr.q - q0) >= 1.4 else 160
                 else:
-                    max_persist = 35
+                    max_persist = 30
             elif tr.hits >= 65 and -3.0 <= tr.y_center < 12.5:
                 max_persist = 650
             elif tr.hits >= 28 and tr.y_center < 13.5:
@@ -535,7 +566,8 @@ class RolloutMPCDriver:
                 s0_ob = min(-1.8, s0_ob + min(2.8, (2.8 - max(0.0, tr.v_ob_y)) * tr.missed * 0.02))
             v_ob_eff = min(tr.v_ob_y, 1.65) if (is_moto and 0.5 < s0_ob < 5.5 and tr.v_ob_y > 2.70) else tr.v_ob_y
             s_ob = s0_ob + v_ob_eff * t_vec
-            q_ob = np.clip(tr.q + tr.v_q * t_vec * 0.85, -hw + 0.25, hw - 0.25)
+            nose_weave = is_moto and float(getattr(tr, "max_abs_vq", 0.0)) >= 0.50 and -1.0 <= s0_ob <= 5.5 and (b * (tr.q - q0) < -0.50)
+            q_ob = np.clip(tr.q + tr.v_q * t_vec * (0.0 if nose_weave else 0.85), -hw + 0.25, hw - 0.25)
             sig_s = 0.30 + 0.32 * t_vec + 0.30 * min(1.2, math.sqrt(max(0.0, float(tr.Py[0, 0]) - 0.12)))
             if is_moto and tr.hits >= 25 and tr.missed >= 15 and speed_mps >= 5.0 and -6.5 <= tr.y_center < -2.2:
                 sig_s = sig_s + min(1.8, 0.03 * tr.missed)
@@ -547,7 +579,7 @@ class RolloutMPCDriver:
                 blind_q_pad += min(0.75, (hw - 3.9) * 1.10) * min(1.0, (tr.missed - 12) / 45.0)
             if is_moto and tr.hits >= 60 and 5 <= tr.missed <= 42 and speed_mps >= 9.0 and -0.5 <= tr.y_center <= 4.5 and abs(tr.q - q0) < 3.55 and tr.v_ob_y < 1.85:
                 blind_q_pad += 0.90
-            sig_q = 0.24 + (0.28 if is_moto else 0.12) * t_vec + 0.20 * min(0.70, math.sqrt(max(0.0, float(tr.Pq[0, 0]) - 0.05))) + 0.25 * min(1.0, max(0.0, eff_curv - 0.015) * tr.length) + blind_q_pad
+            sig_q = 0.22 + (0.18 if is_moto else 0.10) * t_vec + 0.15 * min(0.50, math.sqrt(max(0.0, float(tr.Pq[0, 0]) - 0.05))) + 0.22 * min(0.9, max(0.0, eff_curv - 0.015) * tr.length) + min(0.30, blind_q_pad)
             curv_bulge = min(0.14, 0.90 * max(0.0, eff_curv - 0.018))
             if (not is_moto) and tr.length >= 6.5 and eff_curv >= 0.04 and speed_mps >= 2.8 and hw >= 3.7 and abs(tr.q - q0) < 3.6:
                 # Account for chord/arc sweep of long trucks/buses when passing closely at normal cornering speed.
@@ -563,16 +595,19 @@ class RolloutMPCDriver:
                 elif (not is_moto) and tr.y_center < 7.5 and abs(b) > 0.40:
                     extra_bulge = min(0.20, 0.35 * (abs(b) - 0.35))
                 curv_bulge = max(curv_bulge, curv_bulge + lat_bulge_w * max(0.0, extra_bulge - curv_bulge))
-            is_heavy = (not is_moto) and tr.length >= 9.7
-            if is_heavy and hw >= 4.1 and -2.0 <= tr.y_center <= 12.0 and (eff_curv >= 0.065 or (eff_curv >= 0.035 and abs(float(getattr(tr, "tx", 0.0))) >= 0.25)):
+            mlen = getattr(tr, "max_length", tr.length)
+            is_heavy = (not is_moto) and (tr.length >= 7.6 or mlen >= 8.2)
+            heavy_curve = is_heavy and hw >= 4.1 and -5.5 <= tr.y_center <= 12.0 and (eff_curv >= 0.065 or (eff_curv >= 0.035 and abs(float(getattr(tr, "tx", 0.0))) >= 0.25))
+            if heavy_curve:
                 curv_bulge = max(curv_bulge, min(0.52, 0.65 * min(0.65, abs(float(getattr(tr, "tx", 0.0)))) + 2.0 * max(0.0, eff_curv - 0.05)))
-            ob_eff_hw = 0.5 * tr.width + 0.5 * tr.length * curv_bulge
+            eff_tr_len = mlen if ((not is_moto) and mlen >= 10.8 and heavy_curve) else tr.length
+            ob_eff_hw = 0.5 * tr.width + 0.5 * eff_tr_len * curv_bulge
 
-            half_l_tot, half_w_tot = 1.25 + 0.5 * tr.length, w_sub_lat + ob_eff_hw
+            half_l_tot, half_w_tot = 1.25 + 0.5 * eff_tr_len, w_sub_lat + ob_eff_hw
             blind_w_extra = 0.0
             if is_moto and tr.hits >= 25 and -3.5 <= tr.y_center <= 8.5 and hw > 3.9 and abs(tr.q - q0) >= 2.2:
                 if hw > 4.05 and tr.missed >= 50 and speed_mps >= 1.0:
-                    blind_w_extra = min(1.45, (hw - 3.9) * 2.20) * min(1.0, (tr.missed - 50) / 70.0)
+                    blind_w_extra = min(0.30, (hw - 3.9) * 0.50) * min(1.0, (tr.missed - 50) / 70.0)
                 elif tr.missed >= 100 and speed_mps >= 2.8:
                     blind_w_extra = min(0.55, (hw - 3.9) * 0.65) * min(1.0, (tr.missed - 100) / 80.0)
             if sharp_c_m and -11.5 <= tr.y_center < 2.0:
@@ -592,7 +627,7 @@ class RolloutMPCDriver:
             hard_ov = np.maximum(pen_sf * (pen_qf + 0.35 * pen_qf * pen_qf), pen_sr * (pen_qr + 0.35 * pen_qr * pen_qr))
             squeeze = v_arr * np.maximum(pen_sf * np.maximum(0.0, 0.32 - gap_qf), pen_sr * np.maximum(0.0, 0.32 - gap_qr))
             v_margin = -0.15 if s0_ob < 4.5 else 0.25
-            in_path_lat = (abs(b) <= 0.43) | (np.abs(q_ob - q_tgt[:, None]) < (CAR_HALF_WIDTH_M + 0.5 * tr.width + 0.65))
+            in_path_lat = (abs(b) <= 0.20) | (np.abs(q_ob - q_tgt[:, None]) < (CAR_HALF_WIDTH_M + 0.5 * tr.width + 0.40))
             closing_ahead = (s_ob > s_arr + 0.25) & (v_arr > max(0.0, tr.v_ob_y) + v_margin)
             v_fast_ov = 3.60 if (speed_mps < 2.4 and abs(b) >= 0.62 and eff_curv >= 0.03 and abs(tr.q - q0) >= 2.4) else 2.20
             v_ov_w = np.where(
@@ -600,11 +635,20 @@ class RolloutMPCDriver:
                 np.where(in_path_lat | (v_arr > v_fast_ov), 1.0 + 0.28 * v_arr * v_arr, 1.26),
                 np.maximum(1.0, 0.70 + 0.08 * v_arr),
             )
-            pass_sq = (np.maximum(0.0, v_arr - 2.95) ** 2) * np.maximum(0.0, 1.20 - gap_s) * np.maximum(0.0, 0.85 - gap_q)
+            pass_sq = (np.maximum(0.0, v_arr - 20.0) ** 2) * np.maximum(0.0, 1.15 - gap_s) * np.maximum(0.0, 0.65 - gap_q)
             if is_moto:
-                pass_sq += 0.8 * (np.maximum(0.0, v_arr - 8.50) ** 2) * np.maximum(0.0, 1.50 - gap_s) * np.maximum(0.0, 1.15 - gap_q)
+                pass_sq += 0.8 * (np.maximum(0.0, v_arr - 17.0) ** 2) * np.maximum(0.0, 1.35 - gap_s) * np.maximum(0.0, 0.75 - gap_q)
+                if float(getattr(tr, "max_abs_vq", 0.0)) >= 0.45 and -1.0 <= s0_ob <= 5.5 and abs(tr.q - q0) < 2.95 and speed_mps < 7.0:
+                    nose_toward = b * (tr.q - q0) < -0.35
+                    if nose_toward or abs(tr.q - q0) < 2.30:
+                        pass_sq += 1.8 * (np.maximum(0.0, v_arr - (9.5 if nose_toward else 14.5)) ** 2) * np.maximum(0.0, 4.0 - gap_s) * np.maximum(0.0, (1.65 if nose_toward else 0.75) - gap_q)
+            if (not is_moto) and speed_mps < 4.5 and 0.0 <= s0_ob <= 6.2 and (b * (tr.q - q0) < -0.95):
+                cost_obs += conf * np.sum(
+                    time_w * 90.0 * (np.maximum(0.0, v_arr - 2.1) ** 2) * np.maximum(0.0, 1.95 - gap_q) * np.maximum(0.0, 1.60 - gap_s),
+                    axis=1,
+                )
             cost_obs += conf * np.sum(
-                time_w * (280.0 * np.maximum(risk_f, risk_r) + 4.5 * risk_far + v_ov_w * 5500.0 * hard_ov + 28.0 * squeeze + 18.0 * pass_sq),
+                time_w * (105.0 * np.maximum(risk_f, risk_r) + 0.25 * risk_far + v_ov_w * 5800.0 * hard_ov + 28.0 * squeeze + 18.0 * pass_sq),
                 axis=1,
             )
 
@@ -613,9 +657,12 @@ class RolloutMPCDriver:
                 cost_blind += conf * np.sum(np.where(alongside, 5.5 * np.maximum(0.0, 2.5 - np.abs(v_arr - tr.v_ob_y)), 0.0), axis=1)
 
             y_eff_ob = max(tr.y_center, float(getattr(tr, "y_ego", tr.y_center)))
-            c_lo = -11.5 if sharp_c_m else (-4.5 if st_rear_m else -3.2)
-            if ((tr.y_center + 0.5 * tr.length) > c_lo or (y_eff_ob + 0.5 * tr.length) > -2.6) and tr.y_center <= 8.5:
-                base_buf = 0.67 if ((not is_moto) and eff_curv > 0.04) else 0.55
+            moto_rear_keep = is_moto and tr.hits >= 45 and 15 <= tr.missed <= 220
+            heavy_rear = (not is_moto) and tr.length >= 7.6 and eff_curv >= 0.075
+            c_lo = -11.5 if sharp_c_m else (-6.2 if heavy_rear else (-4.8 if (st_rear_m or moto_rear_keep or ((not is_moto) and tr.length >= 5.5 and eff_curv > 0.04)) else -3.5))
+            y_corr_hi = max(20.5, 3.0 + 0.80 * speed_mps) if (not is_moto and tr.length >= 4.2) else (12.5 if speed_mps < 8.5 else 9.5)
+            if ((tr.y_center + 0.5 * tr.length) > c_lo or (y_eff_ob + 0.5 * tr.length) > -2.8) and tr.y_center <= y_corr_hi:
+                base_buf = (0.70 if tr.length >= 6.0 else 0.60) if ((not is_moto) and eff_curv > 0.04) else 0.49
                 if tr.missed > 0:
                     t_blind = min(4.0, tr.missed * 0.02)
                     prox_y = min(_clip_f((y_eff_ob + (6.5 if st_rear_m else 5.5)) / 2.0, 0.0, 1.0), _clip_f((11.5 - tr.y_center) / 6.5, 0.45, 1.0))
@@ -627,16 +674,20 @@ class RolloutMPCDriver:
                 if tr.hits >= 12 and tr.missed >= 15 and -5.0 <= y_eff_ob <= 6.5 and kappa_signed * tr.q < 0.0:
                     apex_vis_scale = min(apex_vis_scale, _clip_f((abs(tr.q - q0) - 2.6) / 1.4, 0.0, 1.0))
                 corridor_ov = np.maximum(0.0, (CAR_HALF_WIDTH_M + ob_eff_hw + extra_buf) - np.abs(q_tgt - tr.q))
-                cost_obs += conf * 230.0 * (corridor_ov * corridor_ov)
+                corr_dist_w = 1.0 if tr.y_center <= 10.5 else _clip_f(1.0 - 0.75 * (tr.y_center - 10.5) / 9.5, 0.25, 1.0)
+                cost_obs += conf * 560.0 * corr_dist_w * (corridor_ov * corridor_ov)
                 if conf >= 0.45 and -2.5 <= tr.y_center <= 8.5 and abs(q0 - tr.q) >= 0.65:
                     cross_opp = ((q0 - tr.q) * (q_tgt - tr.q) < 0.0) & (np.abs(q_tgt - tr.q) >= 0.25)
                     if np.any(cross_opp):
                         cross_w = _clip_f((9.0 - max(0.0, tr.y_center)) / 4.5, 0.25, 1.0)
                         cost_obs += conf * 320.0 * cross_w * cross_opp
+            if hw >= 4.0 and self._is_inside_curve_blind_moto(tr, q0, kappa_signed, eff_curv):
+                ov_out = np.maximum(0.0, (q_safe_lim - 0.10) - q_tgt) if q0 > tr.q else np.maximum(0.0, q_tgt - (-q_safe_lim + 0.10))
+                cost_obs += 500.0 * (ov_out * ov_out)
 
         # 4. Progress, curve visibility preference & smoothness regularization
-        v_pref = 10.5 if eff_curv > 0.075 else 12.5
-        cost_prog = -7.5 * (s_arr[:, -1] / float(self.t_grid[-1])) + 3.2 * np.maximum(0.0, v_pref - v_tgt_mps * 3.6) + np.where(v_tgt_mps < 0.1, 350.0, 0.0)
+        v_pref = 88.0 if eff_curv > 0.075 else (93.0 if eff_curv > 0.045 else 100.0)
+        cost_prog = -self.PROGRESS_W * (s_arr[:, -1] / float(self.t_grid[-1])) + 3.2 * np.maximum(0.0, v_pref - v_tgt_mps * 3.6) + np.where(v_tgt_mps < 0.1, 350.0, 0.0)
         vis_blend = apex_vis_scale * (min(1.0, max(0.0, (eff_curv - 0.035) / 0.05)) if abs(kappa_signed) > 0.015 else 0.0)
         cost_vis = (0.75 * vis_blend) * np.abs(q_tgt + math.copysign(min(q_safe_lim, 0.44 * hw), kappa_signed)) if vis_blend > 0.0 else 0.0
         center_w = max(0.15, (0.70 if (min_ahead_clear > 8.0 and not has_close_lat_obs) else 0.42) * (1.0 - 0.70 * vis_blend))
@@ -680,7 +731,14 @@ class RolloutMPCDriver:
         shift_ok = (speed_mps >= 1.8) or (speed_mps >= 0.8 and (abs(b) > 0.45 or abs(best_q - q0) > 1.25))
         shift_w = _clip_f((abs(best_q - q0) - 0.25) / 0.60, 0.0, 1.0) if (tl_cap_kmh is None and shift_ok and abs(best_q - self.prev_target_q) <= 0.85) else 0.0
 
-        y_la = float(np.clip(5.2 + 0.22 * speed_mps - 18.0 * min(eff_curv, 0.12), 4.0, 13.5))
+        k_far_la = 0.0
+        rx_k, rv_k = getattr(perc, "road_x_k", None), getattr(perc, "road_valid_k", None)
+        if rx_k is not None and rv_k is not None:
+            c0_r = float(perc.poly_coeffs[2])
+            for ik, yk in ((4, 12.0), (5, 16.0), (6, 20.0)):
+                if float(rv_k[ik]) > 0.55:
+                    k_far_la = max(k_far_la, min(0.115, 2.0 * abs(float(rx_k[ik]) - (b * yk + c0_r)) / max(36.0, (yk - 2.0) ** 2)))
+        y_la = float(np.clip(5.2 + 0.20 * speed_mps - 24.0 * min(max(eff_curv, 1.20 * k_far_la), 0.12), 3.8, 12.0))
         if has_close_lat_obs or (min_ahead_clear < 6.0 and abs(best_q - q0) > 0.45):
             y_la = min(y_la, 4.4)
         elif shift_w > 0.0:
@@ -695,12 +753,13 @@ class RolloutMPCDriver:
         x_near_err = (a * 9.0 + b * 3.0 + c) + best_q / math.hypot(1.0, sl_3)
         k_ct = 1.15 if abs(q_cam) > hw - edge_margin0 else (0.65 + 0.50 * shift_w)
         delta_st = 0.25 * math.atan(sl_3) + math.atan2(k_ct * x_near_err, max(speed_mps, 2.2))
-        best_steer_deg = float(np.clip((0.72 * delta_pp + 0.28 * delta_st) / MAX_WHEEL_ANGLE_RAD * MAX_STEER_DEG, -MAX_STEER_DEG, MAX_STEER_DEG))
-        if shift_w > 0.0:
-            s0d_adj = best_steer_deg + _clip_f(s0d_best - best_steer_deg, -8.0, 8.0)
-            best_steer_deg = float(np.clip((1.0 - 0.50 * shift_w) * best_steer_deg + (0.50 * shift_w) * s0d_adj, -MAX_STEER_DEG, MAX_STEER_DEG))
+        legacy_sd = float(np.clip((0.72 * delta_pp + 0.28 * delta_st) / MAX_WHEEL_ANGLE_RAD * MAX_STEER_DEG, -MAX_STEER_DEG, MAX_STEER_DEG))
+        sb = max(0.35, 0.48 * shift_w) if (eff_curv > 0.04 or shift_w > 0.2) else 0.10
+        best_steer_deg = float(np.clip(sb * s0d_best + (1.0 - sb) * legacy_sd, -MAX_STEER_DEG, MAX_STEER_DEG))
 
-        self.prev_target_q = 0.65 * self.prev_target_q + 0.35 * best_q
+        if abs(b) >= 1.25 and (q0 * b) < 0.0 and abs(q0) >= hw - 2.65:
+            best_steer_deg = -math.copysign(MAX_STEER_DEG, q0)
+        self.prev_target_q = 0.45 * self.prev_target_q + 0.55 * best_q
         return best_steer_deg, best_v_kmh
 
     def _stall_recovery(self, perc, tracks: list[TrackedObstacle], speed_kmh: float, steer_deg: float, target_speed_kmh: float):
@@ -752,7 +811,12 @@ class RolloutMPCDriver:
 
         steer_deg = float(np.clip(0.82 * steer_deg + 0.18 * self.prev_steer_deg, -MAX_STEER_DEG, MAX_STEER_DEG))
         if tl_cap_kmh is None and self.unstick_frames == 0:
-            target_speed_kmh = min(target_speed_kmh, self.prev_speed_cmd + 1.4)
+            target_speed_kmh = min(target_speed_kmh, self.prev_speed_cmd + 35.0)
+            # Apply corner-exit traction clamp for cornering (> 2.0 deg steer) at >= 18 km/h
+            steer_mag = max(abs(steer_deg), abs(float(steering_deg)))
+            if float(speed_kmh) >= 18.0 and steer_mag > 2.0:
+                gap = self.TRACTION_GAP_MAX - (self.TRACTION_GAP_MAX - self.TRACTION_GAP_MIN) * min(1.0, (steer_mag - 2.0) / (self.TRACTION_STEER_FULL - 2.0))
+                target_speed_kmh = min(target_speed_kmh, float(speed_kmh) + gap)
         target_speed_kmh = float(np.clip(target_speed_kmh, 0.0, MAX_SPEED_KMH))
 
         self.prev_steer_deg, self.prev_speed_cmd = steer_deg, target_speed_kmh
@@ -761,9 +825,10 @@ class RolloutMPCDriver:
 class AutonomousDriver(RolloutMPCDriver):
     """Submission alias loading PerspectivePerception from local directory."""
 
-    def __init__(self, onnx_path: Path | None = None, num_threads: int = 1):
+    def __init__(self, onnx_path: Path | None = None, num_threads: int | None = None):
         model_path = Path(onnx_path) if onnx_path is not None else (Path(__file__).resolve().parent / "perspective_net.onnx")
-        super().__init__(PerspectivePerception(model_path, num_threads=num_threads))
+        threads = min(4, max(1, os.cpu_count() or 2)) if num_threads is None else int(num_threads)
+        super().__init__(PerspectivePerception(model_path, num_threads=threads))
 
 
 _driver = None
@@ -777,7 +842,10 @@ def control(rgb, speed_kmh, steering_deg, debug_metrics=None):
     global _driver
     if _driver is None:
         _driver = AutonomousDriver()
-    return _driver.step(rgb, speed_kmh, steering_deg)
+    steer, speed = _driver.step(rgb, speed_kmh, steering_deg)
+    steer = 0.0 if not math.isfinite(steer) else _clip_f(float(steer), -MAX_STEER_DEG, MAX_STEER_DEG)
+    speed = 0.0 if not math.isfinite(speed) else _clip_f(float(speed), 0.0, MAX_SPEED_KMH)
+    return [steer, speed]
 
 
 # ==============================
@@ -790,9 +858,14 @@ finished = False
 
 def receive():
     global latest, finished
+    last_step = None
     try:
         for line in sys.stdin:
             packet = json.loads(line)
+            step_id = packet.get("step")
+            if step_id is not None and step_id == last_step:
+                continue
+            last_step = step_id
             rgb = np.frombuffer(base64.b64decode(packet["rgb"]), dtype=np.uint8).reshape(180, 320, 3)
             metric_names = ("progress", "lane_reward", "collision_count", "traffic_violations")
             debug_metrics = ({name: packet[name] for name in metric_names}
